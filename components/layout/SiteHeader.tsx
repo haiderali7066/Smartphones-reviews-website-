@@ -200,7 +200,7 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E5EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
           {/* Left: Brand Logo */}
           <div className="flex items-center justify-start">
             <Link

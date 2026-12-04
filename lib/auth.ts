@@ -15,10 +15,68 @@ function getSigningSecret(): string {
   if (envSecret && envSecret.length >= 16) {
     return envSecret;
   }
+
+  // Deterministic cross-lambda fallback on Vercel/serverless when persistent env vars exist
+  const seedMaterial = [
+    process.env.ADMIN_PASSWORD?.trim(),
+    process.env.MONGODB_URI?.trim(),
+    process.env.CLOUDINARY_API_SECRET?.trim(),
+    process.env.VERCEL_PROJECT_ID?.trim(),
+  ]
+    .filter(Boolean)
+    .join('|');
+
+  if (seedMaterial) {
+    return crypto
+      .createHmac('sha256', 'nexarena-session-fallback-v1')
+      .update(seedMaterial)
+      .digest('hex');
+  }
+
   if (!globalThis.__nexarenaEphemeralSecret) {
     globalThis.__nexarenaEphemeralSecret = crypto.randomBytes(32).toString('hex');
   }
   return globalThis.__nexarenaEphemeralSecret;
+}
+
+function getCookieFlags(req?: Request): {
+  secure: boolean;
+  sameSite: 'none' | 'lax';
+  partitioned?: boolean;
+} {
+  const rawProto = req?.headers.get('x-forwarded-proto') || '';
+  const proto = rawProto.split(',')[0].trim().toLowerCase();
+  const rawHost = req?.headers.get('x-forwarded-host') || req?.headers.get('host') || '';
+  const host = rawHost.split(',')[0].trim().toLowerCase();
+  const secFetchDest = (req?.headers.get('sec-fetch-dest') || '').toLowerCase();
+
+  const isHttps =
+    proto === 'https' ||
+    (req?.url ? req.url.startsWith('https://') : false) ||
+    process.env.VERCEL === '1';
+
+  const isEmbeddedIframe =
+    secFetchDest === 'iframe' || host.includes('.run.app');
+
+  if (isHttps && isEmbeddedIframe) {
+    return {
+      secure: true,
+      sameSite: 'none',
+      partitioned: true,
+    };
+  }
+
+  if (isHttps) {
+    return {
+      secure: true,
+      sameSite: 'lax',
+    };
+  }
+
+  return {
+    secure: false,
+    sameSite: 'lax',
+  };
 }
 
 export function hashPassword(password: string): string {
@@ -104,48 +162,24 @@ export function attachSessionCookie(
   req?: Request,
   ttlSeconds = SESSION_TTL_SECONDS
 ) {
-  const proto = req?.headers.get('x-forwarded-proto') || '';
-  const host = req?.headers.get('host') || '';
-  const isHttps =
-    proto === 'https' ||
-    (req?.url ? req.url.startsWith('https://') : false) ||
-    process.env.NODE_ENV === 'production';
-  const isLocalhost = host.startsWith('localhost') || host.startsWith('127.0.0.1');
-
-  if (isHttps || isLocalhost) {
-    res.cookies.set(cookieName, token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-      partitioned: true,
-      path: '/',
-      maxAge: ttlSeconds,
-    });
-  } else {
-    res.cookies.set(cookieName, token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: ttlSeconds,
-    });
-  }
+  const flags = getCookieFlags(req);
+  res.cookies.set(cookieName, token, {
+    httpOnly: true,
+    secure: flags.secure,
+    sameSite: flags.sameSite,
+    ...(flags.partitioned ? { partitioned: true } : {}),
+    path: '/',
+    maxAge: ttlSeconds,
+  });
 }
 
 export function clearSessionCookie(res: NextResponse, cookieName: string, req?: Request) {
-  const proto = req?.headers.get('x-forwarded-proto') || '';
-  const host = req?.headers.get('host') || '';
-  const isHttps =
-    proto === 'https' ||
-    (req?.url ? req.url.startsWith('https://') : false) ||
-    process.env.NODE_ENV === 'production';
-  const isLocalhost = host.startsWith('localhost') || host.startsWith('127.0.0.1');
-
+  const flags = getCookieFlags(req);
   res.cookies.set(cookieName, '', {
     httpOnly: true,
-    secure: isHttps || isLocalhost,
-    sameSite: isHttps || isLocalhost ? 'none' : 'lax',
-    ...(isHttps || isLocalhost ? { partitioned: true } : {}),
+    secure: flags.secure,
+    sameSite: flags.sameSite,
+    ...(flags.partitioned ? { partitioned: true } : {}),
     path: '/',
     maxAge: 0,
   });
@@ -159,10 +193,10 @@ export function verifySameOrigin(req: Request): { ok: boolean; error?: string } 
 
   const origin = req.headers.get('origin');
   const forwardedHost = req.headers.get('x-forwarded-host');
-  const host = forwardedHost || req.headers.get('host');
+  const rawHost = forwardedHost || req.headers.get('host') || '';
+  const host = rawHost.split(',')[0].trim();
 
   if (!origin) {
-    // Allow non-browser same-server calls only if explicitly marked via custom header
     const referer = req.headers.get('referer');
     if (referer && host) {
       try {

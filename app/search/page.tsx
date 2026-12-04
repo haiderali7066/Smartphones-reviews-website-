@@ -52,7 +52,7 @@ function SearchClient() {
     results.phones.length + results.reviews.length + results.articles.length;
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <div className="border-b border-[#E2E5EB] pb-6 space-y-4">
         <h1 className="text-2xl sm:text-3xl font-semibold text-[#111827]">
           Search NEXARENA
@@ -132,7 +132,7 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 text-sm text-[#4B5563]">
+        <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 text-sm text-[#4B5563]">
           Loading search index...
         </div>
       }

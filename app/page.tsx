@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       {/* 1. Hero Section — Flagship Spotlight */}
       <section className="bg-white border-b border-[#E2E5EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-y-4 lg:gap-x-10 items-center">
             {/* Eyebrow & Score */}
             <div className="lg:col-start-1 lg:col-end-8 flex items-center justify-between gap-2">
@@ -276,7 +276,7 @@ export default async function HomePage() {
           id="popular-brands"
           className="bg-[#F3F4F6] border-b border-[#E2E5EB]"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6">
             <div className="flex items-center justify-between mb-2.5">
               <h2 className="text-[15px] leading-[20px] font-semibold text-[#111827]">
                 Popular Brands
@@ -314,7 +314,7 @@ export default async function HomePage() {
       )}
 
       {/* 3. Featured Smartphones */}
-      <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4">
+      <section className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">
             Featured Smartphones
@@ -394,7 +394,7 @@ export default async function HomePage() {
 
       {/* 4. Latest Releases & Popular Smartphones */}
       <section className="bg-white border-y border-[#E2E5EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
             {/* Latest Releases */}
             <div className="lg:col-span-7">
@@ -503,7 +503,7 @@ export default async function HomePage() {
       {/* 5. Featured Reviews */}
       <section
         id="featured-reviews"
-        className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
+        className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">
@@ -574,7 +574,7 @@ export default async function HomePage() {
 
       {/* 6. Comparison Promo */}
       <section className="bg-[#EEF4FF] border-y border-[#0044CC]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="max-w-2xl">
             <span className="text-[11px] leading-[14px] font-medium text-[#003399] uppercase tracking-[0.3px]">
               Spec Engine
@@ -599,7 +599,7 @@ export default async function HomePage() {
       {/* 7. Latest Tech News */}
       <section
         id="latest-news"
-        className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
+        className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">

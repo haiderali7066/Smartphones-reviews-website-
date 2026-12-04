@@ -25,7 +25,7 @@ export function SiteChrome({ children, trending, brands = [] }: SiteChromeProps)
     <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#111827]">
       {trending && (
         <div className="bg-[#111827] text-[#F9FAFB] border-b border-[#E2E5EB]/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-2 min-w-0">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-2 min-w-0">
             <span className="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-[#0044CC] text-white text-[11px] leading-[14px] font-medium tracking-[0.3px] shrink-0">
               TRENDING
             </span>

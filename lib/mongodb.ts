@@ -40,11 +40,22 @@ export async function tryConnectDB(): Promise<DbAttemptResult> {
     return { ok: true };
   }
 
+  // Clear stale disconnected state before attempting a fresh connection
+  if (
+    cached.conn &&
+    mongoose.connection.readyState !== 1 &&
+    mongoose.connection.readyState !== 2
+  ) {
+    cached.conn = null;
+    cached.promise = null;
+  }
+
   try {
     if (!cached.promise) {
       cached.promise = mongoose.connect(process.env.MONGODB_URI!.trim(), {
         bufferCommands: false,
         serverSelectionTimeoutMS: 5000,
+        maxPoolSize: 10,
       });
     }
     cached.conn = await cached.promise;

@@ -20,6 +20,8 @@ const sourceCodePro = Source_Code_Pro({
   weight: ['500', '600'],
 });
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: {
     default: 'NEXARENA — Smartphone Reviews, News & Specifications',

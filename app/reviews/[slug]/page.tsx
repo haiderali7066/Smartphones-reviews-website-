@@ -47,7 +47,7 @@ export default async function ReviewDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" className="text-xs text-[#52525B] flex items-center gap-2 mb-6">
           <Link href="/" className="hover:text-[#09090B]">
             Home
