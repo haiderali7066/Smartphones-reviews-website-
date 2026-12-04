@@ -1,0 +1,6 @@
+{
+  "name": "NEXARENA",
+  "description": "Independent smartphone reviews, mobile hardware news, and precision technical specifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

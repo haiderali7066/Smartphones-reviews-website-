@@ -1,0 +1,244 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { CommentsSection } from '@/components/editorial/CommentsSection';
+import { CompareButton } from '@/components/phones/CompareButton';
+import { VariantPriceExplorer } from '@/components/phones/VariantPriceExplorer';
+import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
+import { SafeImage } from '@/components/ui/SafeImage';
+import {
+  getApprovedComments,
+  getPhoneBySlug,
+  getPublishedNews,
+  getPublishedReviews,
+  getSiteSettings,
+} from '@/lib/data-service';
+import { SPEC_ROW_DEFINITIONS } from '@/lib/spec-rows';
+
+export const dynamic = 'force-dynamic';
+
+export default async function PhoneDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [{ phone, meta }, { reviews }, { articles }, { settings }] = await Promise.all([
+    getPhoneBySlug(slug),
+    getPublishedReviews(),
+    getPublishedNews(),
+    getSiteSettings(),
+  ]);
+
+  if (!phone) {
+    notFound();
+  }
+
+  const relatedReview = reviews.find(
+    (r) => r.smartphoneSlug === phone.slug || r.smartphoneId === phone._id
+  );
+  const relatedNews = articles.filter((a) =>
+    (a.linkedPhones || []).some((lp) => lp.slug === phone.slug)
+  );
+  const comments = await getApprovedComments('phone', phone._id);
+
+  // Group specification rows preserving non-empty rows cleanly
+  const specGroups = new Map<string, Array<{ label: string; value: string | null }>>();
+  for (const def of SPEC_ROW_DEFINITIONS) {
+    const val = def.getValue(phone);
+    if (!specGroups.has(def.group)) specGroups.set(def.group, []);
+    specGroups.get(def.group)!.push({ label: def.label, value: val });
+  }
+
+  return (
+    <>
+      <PreviewNoticeBanner meta={meta} />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="text-xs text-[#52525B] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#09090B]">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/phones" className="hover:text-[#09090B]">
+            Phones
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#09090B] font-medium">{phone.name}</span>
+        </nav>
+
+        {/* Hero Split */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-[#F4F4F5] border border-[#E4E4E7] rounded-xl aspect-[4/3] overflow-hidden">
+              <SafeImage
+                src={phone.thumbnailUrl}
+                alt={phone.name}
+                fallbackLabel={phone.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {phone.gallery && phone.gallery.length > 0 && (
+              <div className="grid grid-cols-3 gap-3">
+                {phone.gallery.map((img, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg aspect-[4/3] overflow-hidden"
+                  >
+                    <SafeImage
+                      src={img.url}
+                      alt={img.caption || `${phone.name} image ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B] mb-2">
+                <span>{phone.brandName}</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-spec">Released {phone.releasedAt || phone.releaseYear}</span>
+                <span aria-hidden="true">·</span>
+                <span className="capitalize">{phone.availabilityStatus}</span>
+                {phone.isPreviewSample && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>Preview Sample</span>
+                  </>
+                )}
+              </div>
+
+              <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#09090B] headline-balance">
+                {phone.name}
+              </h1>
+
+              {phone.announcementSummary && (
+                <p className="mt-3 text-base text-[#3F3F46] leading-relaxed max-w-2xl">
+                  {phone.announcementSummary}
+                </p>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <CompareButton
+                  slug={phone.slug}
+                  name={phone.name}
+                  brandName={phone.brandName}
+                  thumbnailUrl={phone.thumbnailUrl}
+                />
+                {relatedReview && (
+                  <Link
+                    href={`/reviews/${relatedReview.slug}`}
+                    className="px-4 py-2 text-xs font-medium bg-[#09090B] text-white rounded-lg hover:bg-[#1D4ED8] transition-colors"
+                  >
+                    Read Full Lab Review ({relatedReview.overallScore.toFixed(1)}/10)
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Key Hardware Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { label: 'Display', value: phone.highlights?.display },
+                { label: 'Processor', value: phone.highlights?.chipset },
+                { label: 'Camera Array', value: phone.highlights?.camera },
+                { label: 'Battery & Charge', value: phone.highlights?.battery },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="bg-white border border-[#E4E4E7] rounded-xl p-4"
+                >
+                  <span className="block text-[11px] font-semibold text-[#52525B] uppercase tracking-wider">
+                    {item.label}
+                  </span>
+                  <p className="text-sm font-medium text-[#09090B] mt-1">
+                    {item.value || 'Not specified'}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive Variants & Regional Pricing */}
+            <VariantPriceExplorer phone={phone} />
+          </div>
+        </section>
+
+        {/* Full Categorized Technical Specification Sheet */}
+        <section className="space-y-4">
+          <div className="border-b border-[#E4E4E7] pb-3">
+            <h2 className="font-editorial text-2xl font-semibold text-[#09090B]">
+              Full Technical Specifications
+            </h2>
+          </div>
+
+          <div className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden divide-y divide-[#E4E4E7]">
+            {Array.from(specGroups.entries()).map(([groupName, rows]) => {
+              const populatedRows = rows.filter((r) => r.value !== null);
+              if (populatedRows.length === 0) return null;
+              return (
+                <div key={groupName} className="grid grid-cols-1 md:grid-cols-12">
+                  <div className="md:col-span-3 bg-[#FAF9F6] p-4 sm:p-5 border-b md:border-b-0 md:border-r border-[#E4E4E7]">
+                    <h3 className="text-xs font-semibold text-[#09090B] uppercase tracking-wider">
+                      {groupName}
+                    </h3>
+                  </div>
+                  <dl className="md:col-span-9 divide-y divide-[#F4F4F5]">
+                    {populatedRows.map((row) => (
+                      <div
+                        key={row.label}
+                        className="px-4 sm:px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4"
+                      >
+                        <dt className="text-xs font-medium text-[#52525B]">{row.label}</dt>
+                        <dd className="sm:col-span-2 text-sm text-[#09090B] tabular-spec">
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Related News Coverage */}
+        {relatedNews.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="font-editorial text-xl font-semibold text-[#09090B]">
+              Related Coverage
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {relatedNews.map((n) => (
+                <Link
+                  key={n._id}
+                  href={`/news/${n.slug}`}
+                  className="bg-white border border-[#E4E4E7] rounded-xl p-4 hover:border-[#1D4ED8] transition-colors"
+                >
+                  <span className="text-xs text-[#52525B]">{n.categoryName || 'News'}</span>
+                  <h3 className="font-editorial text-base font-semibold text-[#09090B] mt-1">
+                    {n.title}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <CommentsSection
+          targetType="phone"
+          targetId={phone._id}
+          targetTitle={phone.name}
+          targetSlug={phone.slug}
+          initialComments={comments}
+          commentsEnabled={settings.commentsEnabled}
+          publicRegistrationEnabled={settings.publicRegistrationEnabled}
+          dbConnected={meta.dbConnected}
+        />
+      </div>
+    </>
+  );
+}
