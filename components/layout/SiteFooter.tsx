@@ -62,7 +62,17 @@ export function SiteFooter() {
 
         <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] leading-[18px] text-[#9CA3AF]">
           <p>© {new Date().getFullYear()} NEXARENA Media Group.</p>
-          <p>All specifications verified prior to publication.</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://devntomsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#F9FAFB] hover:text-white underline underline-offset-4 transition-colors"
+            >
+              Devntom Solutions
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -123,6 +123,17 @@ export function AdminShell({
               <span>Logout</span>
             </button>
           </div>
+          <p className="pt-1 text-[11px] text-[#52525B]">
+            Developed by{' '}
+            <a
+              href="https://devntomsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#1D4ED8] hover:underline"
+            >
+              Devntom Solutions
+            </a>
+          </p>
         </div>
       </aside>
 
@@ -169,7 +180,7 @@ export function AdminShell({
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-[#E4E4E7]">
+            <div className="p-4 border-t border-[#E4E4E7] space-y-2.5">
               <button
                 type="button"
                 onClick={handleLogout}
@@ -177,6 +188,17 @@ export function AdminShell({
               >
                 Logout
               </button>
+              <p className="text-[11px] text-[#52525B] text-center">
+                Developed by{' '}
+                <a
+                  href="https://devntomsolutions.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#1D4ED8] hover:underline"
+                >
+                  Devntom Solutions
+                </a>
+              </p>
             </div>
           </aside>
         </div>
