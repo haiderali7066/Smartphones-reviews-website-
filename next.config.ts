@@ -12,6 +12,18 @@ export default function nextConfig(phase: string): NextConfig {
           protocol: 'https',
           hostname: 'res.cloudinary.com',
         },
+        {
+          protocol: 'https',
+          hostname: 'cdn.simpleicons.org',
+        },
+        {
+          protocol: 'https',
+          hostname: 'fdn2.gsmarena.com',
+        },
+        {
+          protocol: 'https',
+          hostname: 'images.unsplash.com',
+        },
       ],
     },
   };

@@ -38,6 +38,7 @@ interface BrandSeed {
   slug: string;
   country: string;
   description: string;
+  logoUrl: string;
   featured: boolean;
 }
 
@@ -62,6 +63,7 @@ interface PhoneSeed {
   releasedAt: string;
   announcementSummary: string;
   availabilityStatus: 'available' | 'upcoming' | 'rumored' | 'discontinued';
+  thumbnailUrl: string;
   ramOptions: string[];
   storageOptions: string[];
   colorOptions: Array<{ name: string; hex?: string }>;
@@ -85,6 +87,7 @@ interface ArticleSeed {
   linkedPhoneSlugs: string[];
   authorName: string;
   readTimeMinutes: number;
+  coverImageUrl: string;
   excerpt: string;
   body: string;
   featured: boolean;
@@ -99,6 +102,7 @@ const BRAND_SEEDS: BrandSeed[] = [
     country: 'South Korea',
     description:
       'Global smartphone and display leader engineering the Galaxy S flagship series, Dynamic LTPO AMOLED panels, and S Pen Ultra hardware.',
+    logoUrl: 'https://cdn.simpleicons.org/samsung/1428A0',
     featured: true,
   },
   {
@@ -107,6 +111,7 @@ const BRAND_SEEDS: BrandSeed[] = [
     country: 'United States',
     description:
       'Designer of the iPhone lineup, custom A-series Apple Silicon, ProMotion Super Retina XDR displays, and iOS ecosystem.',
+    logoUrl: 'https://cdn.simpleicons.org/apple/111827',
     featured: true,
   },
   {
@@ -115,6 +120,7 @@ const BRAND_SEEDS: BrandSeed[] = [
     country: 'China',
     description:
       'Consumer hardware manufacturer pairing Leica co-engineered camera optics, HyperOS, and high-density silicon-carbon charging.',
+    logoUrl: 'https://cdn.simpleicons.org/xiaomi/FF6900',
     featured: true,
   },
   {
@@ -123,6 +129,7 @@ const BRAND_SEEDS: BrandSeed[] = [
     country: 'United States',
     description:
       'Creator of the Pixel smartphone line, Tensor silicon, and Android, emphasizing computational photography and seven-year software support.',
+    logoUrl: 'https://cdn.simpleicons.org/google/4285F4',
     featured: true,
   },
   {
@@ -131,6 +138,7 @@ const BRAND_SEEDS: BrandSeed[] = [
     country: 'China',
     description:
       'Smartphone innovator behind the Find X flagship imaging series and ultra-thin Find N foldables with Hasselblad color tuning.',
+    logoUrl: 'https://cdn.simpleicons.org/oppo/046A38',
     featured: true,
   },
 ];
@@ -207,6 +215,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Samsung’s 2026 flagship featuring a 6.9-inch Privacy Display Dynamic LTPO AMOLED 2X panel, Snapdragon 8 Elite Gen 5 for Galaxy, built-in S Pen, and a 200MP quad rear camera system. Official Pakistan PTA-approved variant pricing varies by retailer and has not been listed at a single uniform MSRP.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26-ultra.jpg',
     ramOptions: ['12 GB', '16 GB'],
     storageOptions: ['256 GB', '512 GB', '1 TB'],
     colorOptions: [
@@ -319,6 +328,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Compact 2026 flagship combining a 6.3-inch Dynamic LTPO AMOLED 2X screen, 12GB LPDDR5X RAM baseline, and Exynos 2600 (2nm) or Snapdragon 8 Elite Gen 5 depending on region. Official Pakistan pricing depends on local dealer and PTA tax tier.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26.jpg',
     ramOptions: ['12 GB'],
     storageOptions: ['256 GB', '512 GB'],
     colorOptions: [
@@ -404,6 +414,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Apple’s autumn 2026 flagship introducing the 2nm Apple A20 Pro chip, a variable-aperture 48MP Fusion main camera, and a refined Dynamic Island inside a Ceramic Shield 2 aluminum enclosure. Official Pakistan distributor pricing is not confirmed.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
     ramOptions: ['12 GB'],
     storageOptions: ['256 GB', '512 GB', '1 TB'],
     colorOptions: [
@@ -491,6 +502,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       '6.3-inch flagship bringing the 2nm Apple A20 Pro processor, f/1.48–f/4.0 mechanical variable-aperture 48MP main sensor, and iOS 27 to a pocketable Pro chassis. Official Pakistan pricing is not announced.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
     ramOptions: ['12 GB'],
     storageOptions: ['256 GB', '512 GB', '1 TB', '2 TB'],
     colorOptions: [
@@ -568,6 +580,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Xiaomi’s 2026 optical flagship pairing a 1-inch 50MP main sensor with a 200MP 1/1.4-inch Leica periscope telephoto lens, 6.9-inch 3,500-nit LTPO OLED display, and Snapdragon 8 Elite Gen 5.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-17-ultra.jpg',
     ramOptions: ['16 GB'],
     storageOptions: ['512 GB', '1 TB'],
     colorOptions: [
@@ -638,6 +651,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Compact 6.3-inch global flagship packing Snapdragon 8 Elite Gen 5, triple 50MP Leica cameras, and a dense 6,330 mAh battery with 100W wired and 50W wireless charging. Official Pakistan MSRP is not confirmed.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-17.jpg',
     ramOptions: ['12 GB'],
     storageOptions: ['256 GB', '512 GB'],
     colorOptions: [
@@ -716,6 +730,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Made by Google 2026 flagship launching with Android 17, Google Tensor G6 silicon, a larger-sensor 48MP 5x telephoto camera, and 25W Qi2 wireless charging. Google does not distribute Pixel officially in Pakistan.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-11-pro.jpg',
     ramOptions: ['12 GB', '16 GB'],
     storageOptions: ['256 GB', '512 GB', '1 TB'],
     colorOptions: [
@@ -796,6 +811,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Value-focused 2026 Pixel bringing a 120Hz 6.3-inch Actua OLED panel, 5,100 mAh battery with Qi2 wireless charging, IP68 protection, and seven years of Android updates for $499. Not officially distributed in Pakistan.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10a.jpg',
     ramOptions: ['8 GB'],
     storageOptions: ['128 GB', '256 GB'],
     colorOptions: [
@@ -870,6 +886,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'OPPO’s imaging flagship powered by MediaTek Dimensity 9500 (3nm), Hasselblad Master Camera tuning, a 3,600-nit 6.78-inch LTPO AMOLED display, and an endurance-focused 7,500 mAh battery.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x9-pro.jpg',
     ramOptions: ['12 GB', '16 GB'],
     storageOptions: ['512 GB'],
     colorOptions: [
@@ -937,6 +954,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
     announcementSummary:
       'Ultra-slim book-style foldable measuring 4.21mm unfolded and 8.93mm folded at 229g, combining dual 120Hz AMOLED displays, Snapdragon 8 Elite, and a 5,600 mAh silicon-carbon battery. Official Pakistan MSRP is not announced.',
     availabilityStatus: 'available',
+    thumbnailUrl: 'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-n5.jpg',
     ramOptions: ['16 GB'],
     storageOptions: ['512 GB', '1 TB'],
     colorOptions: [
@@ -1019,6 +1037,7 @@ const ARTICLE_SEEDS: ArticleSeed[] = [
     ],
     authorName: 'NEXARENA Silicon Desk',
     readTimeMinutes: 6,
+    coverImageUrl: 'https://images.unsplash.com/photo-1773226370041-7d13226d4995?auto=format&fit=crop&w=1200&q=80',
     excerpt:
       'As Apple’s A20 Pro, Samsung’s Exynos 2600, and Google’s Tensor G6 transition toward 2nm-class manufacturing alongside refined 3nm rivals, thermal headroom matters more than peak synthetic scores.',
     body: `Beyond Peak Benchmark Spikes
@@ -1054,6 +1073,7 @@ When comparing 2026 flagships, node marketing should not override chassis coolin
     ],
     authorName: 'Elena Vance',
     readTimeMinutes: 6,
+    coverImageUrl: 'https://images.unsplash.com/photo-1771325025608-c41a1927293d?auto=format&fit=crop&w=1200&q=80',
     excerpt:
       'From mechanical f/1.48–f/4.0 irises on the iPhone 18 Pro lineup to 200MP folded periscope telephotos on Android flagships, 2026 hardware relies less on synthetic sharpening.',
     body: `The Return of Mechanical Depth Control
@@ -1083,6 +1103,7 @@ Buyers focused on close-range portraits, food, and low-light everyday photograph
     linkedPhoneSlugs: ['xiaomi-17', 'oppo-find-x9-pro', 'oppo-find-n5'],
     authorName: 'Marcus Chen',
     readTimeMinutes: 5,
+    coverImageUrl: 'https://images.unsplash.com/photo-1724322664367-5cc0f47b5d9d?auto=format&fit=crop&w=1200&q=80',
     excerpt:
       'Higher energy-density silicon-carbon anodes have broken the long-standing 5,000 mAh ceiling in compact phones and ultra-thin book-style foldables.',
     body: `Breaking the 5,000 mAh Plateau
@@ -1119,6 +1140,7 @@ Before assuming battery numbers translate linearly across operating systems, che
     ],
     authorName: 'NEXARENA Editorial Team',
     readTimeMinutes: 7,
+    coverImageUrl: 'https://images.unsplash.com/photo-1714793561075-dcf93d47a701?auto=format&fit=crop&w=1200&q=80',
     excerpt:
       'Small flagships no longer cut corners on LTPO screens or optical zoom. Here is how to decide between a 6.3-inch daily driver, an Ultra slab, or a $499 mid-ranger.',
     body: `The 6.3-Inch Sweet Spot Has Matured
@@ -1153,6 +1175,7 @@ Pick the Galaxy S26 or iPhone 18 Pro if ergonomics and pocketability lead your p
     ],
     authorName: 'NEXARENA Market Desk',
     readTimeMinutes: 5,
+    coverImageUrl: 'https://images.unsplash.com/photo-1632156752206-f6dac15dd37d?auto=format&fit=crop&w=1200&q=80',
     excerpt:
       'Rising LPDDR5X and UFS flash component costs pushed Google, Apple, and Samsung toward 256GB starting tiers and staggered release calendars across 2026.',
     body: `Saying Goodbye to 128GB on Flagships
@@ -1257,7 +1280,7 @@ async function seedBrands(
         slug: seed.slug,
         country: seed.country,
         description: seed.description,
-        logoUrl: matchedMedia?.url || '',
+        logoUrl: matchedMedia?.url || seed.logoUrl,
         logoPublicId: matchedMedia?.publicId || '',
         featured: seed.featured,
       };
@@ -1279,9 +1302,9 @@ async function seedBrands(
     if ((existing.country || '') !== seed.country) updates.country = seed.country;
     if ((existing.description || '') !== seed.description) updates.description = seed.description;
     if (existing.featured !== seed.featured) updates.featured = seed.featured;
-    if (!existing.logoUrl && matchedMedia) {
-      updates.logoUrl = matchedMedia.url;
-      updates.logoPublicId = matchedMedia.publicId;
+    if (!existing.logoUrl) {
+      updates.logoUrl = matchedMedia?.url || seed.logoUrl;
+      updates.logoPublicId = matchedMedia?.publicId || '';
     }
 
     if (Object.keys(updates).length > 0) {
@@ -1410,6 +1433,7 @@ async function seedSmartphones(
     const matchedMedia = findMatchingMediaAsset(mediaAssets, seed.slug);
 
     if (!existing) {
+      const resolvedThumbnailUrl = matchedMedia?.url || seed.thumbnailUrl;
       const payload: Partial<ISmartphone> = {
         name: seed.name,
         slug: seed.slug,
@@ -1418,9 +1442,11 @@ async function seedSmartphones(
         releasedAt: seed.releasedAt,
         announcementSummary: seed.announcementSummary,
         availabilityStatus: seed.availabilityStatus,
-        thumbnailUrl: matchedMedia?.url || '',
+        thumbnailUrl: resolvedThumbnailUrl,
         thumbnailPublicId: matchedMedia?.publicId || '',
-        gallery: [],
+        gallery: resolvedThumbnailUrl
+          ? [{ url: resolvedThumbnailUrl, caption: seed.name }]
+          : [],
         ramOptions: seed.ramOptions,
         storageOptions: seed.storageOptions,
         colorOptions: seed.colorOptions,
@@ -1459,9 +1485,13 @@ async function seedSmartphones(
     }
     if (existing.featured !== seed.featured) updates.featured = seed.featured;
     if (existing.status !== seed.status) updates.status = seed.status;
-    if (!existing.thumbnailUrl && matchedMedia) {
-      updates.thumbnailUrl = matchedMedia.url;
-      updates.thumbnailPublicId = matchedMedia.publicId;
+    if (!existing.thumbnailUrl) {
+      const resolvedThumbnailUrl = matchedMedia?.url || seed.thumbnailUrl;
+      updates.thumbnailUrl = resolvedThumbnailUrl;
+      updates.thumbnailPublicId = matchedMedia?.publicId || '';
+      if (!existing.gallery || existing.gallery.length === 0) {
+        updates.gallery = [{ url: resolvedThumbnailUrl, caption: seed.name }];
+      }
     }
     if (!existing.variants || existing.variants.length === 0) {
       updates.variants = normalizeVariantsForInsert(seed.variants);
@@ -1509,7 +1539,7 @@ async function seedArticles(
         linkedPhoneIds,
         authorName: seed.authorName,
         readTimeMinutes: seed.readTimeMinutes,
-        coverImageUrl: matchedMedia?.url || '',
+        coverImageUrl: matchedMedia?.url || seed.coverImageUrl,
         coverImagePublicId: matchedMedia?.publicId || '',
         excerpt: seed.excerpt,
         body: seed.body,
@@ -1537,9 +1567,9 @@ async function seedArticles(
     if (existing.body !== seed.body) updates.body = seed.body;
     if (existing.featured !== seed.featured) updates.featured = seed.featured;
     if (existing.status !== seed.status) updates.status = seed.status;
-    if (!existing.coverImageUrl && matchedMedia) {
-      updates.coverImageUrl = matchedMedia.url;
-      updates.coverImagePublicId = matchedMedia.publicId;
+    if (!existing.coverImageUrl) {
+      updates.coverImageUrl = matchedMedia?.url || seed.coverImageUrl;
+      updates.coverImagePublicId = matchedMedia?.publicId || '';
     }
 
     const existingTagKey = (existing.tagIds || []).map(String).sort().join(',');
@@ -1563,7 +1593,15 @@ async function seedArticles(
   }
 }
 
-async function runSeed(): Promise<void> {
+export async function runSeed(options: { closeConnection?: boolean } = {}): Promise<{
+  summary: SeedSummary;
+  missingMedia: {
+    brandsMissingLogo: number;
+    phonesMissingThumb: number;
+    articlesMissingCover: number;
+  };
+}> {
+  const { closeConnection = true } = options;
   validateSeedDataset();
 
   const summary: SeedSummary = {
@@ -1599,18 +1637,33 @@ async function runSeed(): Promise<void> {
 
     if (phonesMissingThumb > 0 || articlesMissingCover > 0 || brandsMissingLogo > 0) {
       console.log(
-        `\nMedia note: ${brandsMissingLogo} brand logo(s), ${phonesMissingThumb} smartphone thumbnail(s), and ${articlesMissingCover} article cover image(s) currently have empty image URLs. Upload real assets via Admin Console -> Media Library (Cloudinary) and assign them when ready.`
+        `\nMedia note: ${brandsMissingLogo} brand logo(s), ${phonesMissingThumb} smartphone thumbnail(s), and ${articlesMissingCover} article cover image(s) still have empty image URLs.`
       );
     }
+
+    return {
+      summary,
+      missingMedia: {
+        brandsMissingLogo,
+        phonesMissingThumb,
+        articlesMissingCover,
+      },
+    };
   } finally {
-    if (mongoose.connection.readyState !== 0) {
+    if (closeConnection && mongoose.connection.readyState !== 0) {
       await mongoose.connection.close();
       console.log('MongoDB connection closed cleanly.');
     }
   }
 }
 
-runSeed().catch((err) => {
-  console.error('Seed failed:', err instanceof Error ? err.message : err);
-  process.exitCode = 1;
-});
+const executedScript = process.argv[1] ? path.resolve(process.argv[1]) : '';
+if (
+  executedScript.endsWith('seed-initial-data.ts') ||
+  executedScript.endsWith('seed-initial-data.js')
+) {
+  runSeed({ closeConnection: true }).catch((err) => {
+    console.error('Seed failed:', err instanceof Error ? err.message : err);
+    process.exitCode = 1;
+  });
+}
