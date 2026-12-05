@@ -1,7 +1,7 @@
 'use client';
 
 import { Smartphone } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface SafeImageProps {
   src?: string;
@@ -9,6 +9,7 @@ interface SafeImageProps {
   className?: string;
   fallbackLabel?: string;
   compact?: boolean;
+  onDimensionsLoad?: (dims: { width: number; height: number }) => void;
 }
 
 export function SafeImage({
@@ -17,8 +18,13 @@ export function SafeImage({
   className = '',
   fallbackLabel,
   compact = false,
+  onDimensionsLoad,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     if (compact) {
@@ -52,6 +58,14 @@ export function SafeImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
+      onLoad={(e) => {
+        if (onDimensionsLoad) {
+          onDimensionsLoad({
+            width: e.currentTarget.naturalWidth,
+            height: e.currentTarget.naturalHeight,
+          });
+        }
+      }}
       onError={() => setFailed(true)}
       className={className}
     />

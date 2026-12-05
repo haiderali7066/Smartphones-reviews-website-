@@ -101,7 +101,17 @@ export function AdminUsersManager() {
 
       <div className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-8 text-sm text-[#52525B]">Loading users...</div>
+          <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading users">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="p-4 flex items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="h-3.5 w-32 bg-[#E4E4E7] rounded" />
+                  <div className="h-2.5 w-44 bg-[#F4F4F5] rounded" />
+                </div>
+                <div className="h-7 w-24 bg-[#F4F4F5] rounded" />
+              </div>
+            ))}
+          </div>
         ) : filtered.length === 0 ? (
           <div className="p-10 text-center text-sm text-[#52525B]">
             No registered reader accounts found.

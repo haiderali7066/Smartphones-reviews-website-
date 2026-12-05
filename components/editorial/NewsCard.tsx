@@ -12,7 +12,7 @@ export function NewsCard({ article }: { article: NewsArticleDTO }) {
     : 'Recent';
 
   return (
-    <article className="group bg-white border border-[#E4E4E7] rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="group bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-xl overflow-hidden flex flex-col transition-colors">
       <Link href={`/news/${article.slug}`} className="block bg-[#F4F4F5] aspect-[16/10] overflow-hidden">
         <SafeImage
           src={article.coverImageUrl}

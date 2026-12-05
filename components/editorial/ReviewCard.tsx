@@ -11,7 +11,7 @@ export function ReviewCard({
 }) {
   return (
     <article
-      className={`group bg-white border border-[#E4E4E7] rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 ${
+      className={`group bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-xl overflow-hidden flex flex-col transition-colors ${
         featured ? 'md:grid md:grid-cols-12 md:items-stretch' : ''
       }`}
     >

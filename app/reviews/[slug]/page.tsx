@@ -47,25 +47,25 @@ export default async function ReviewDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#52525B] flex items-center gap-2 mb-6">
-          <Link href="/" className="hover:text-[#09090B]">
+      <article className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+        <nav aria-label="Breadcrumb" className="text-xs text-[#4B5563] flex items-center gap-2 mb-6">
+          <Link href="/" className="hover:text-[#111827]">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/reviews" className="hover:text-[#09090B]">
+          <Link href="/reviews" className="hover:text-[#111827]">
             Reviews
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#09090B] font-medium truncate">{review.title}</span>
+          <span className="text-[#111827] font-medium truncate">{review.title}</span>
         </nav>
 
-        <header className="space-y-4 border-b border-[#E4E4E7] pb-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B]">
+        <header className="space-y-4 border-b border-[#E2E5EB] pb-8">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
             {review.categorySlug ? (
               <Link
                 href={`/categories/${review.categorySlug}`}
-                className="font-medium text-[#1D4ED8] hover:underline"
+                className="font-medium text-[#0044CC] hover:underline"
               >
                 {review.categoryName}
               </Link>
@@ -80,12 +80,12 @@ export default async function ReviewDetailPage({
             <span className="tabular-spec">{review.readTimeMinutes} min read</span>
           </div>
 
-          <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#09090B] headline-balance leading-tight">
+          <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#111827] headline-balance leading-tight max-w-4xl">
             {review.title}
           </h1>
 
           {review.subtitle && (
-            <p className="text-lg text-[#3F3F46] leading-relaxed max-w-3xl">
+            <p className="text-lg text-[#4B5563] leading-relaxed max-w-3xl">
               {review.subtitle}
             </p>
           )}
@@ -94,7 +94,7 @@ export default async function ReviewDetailPage({
             <div className="pt-2">
               <Link
                 href={`/phones/${review.smartphoneSlug}`}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-white border border-[#E4E4E7] rounded-lg hover:border-[#1D4ED8] text-[#09090B]"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-white border border-[#E2E5EB] rounded-lg hover:border-[#0044CC] text-[#111827]"
               >
                 <span>View Full {review.smartphoneName} Spec Sheet →</span>
               </Link>
@@ -102,7 +102,7 @@ export default async function ReviewDetailPage({
           )}
         </header>
 
-        <div className="mt-8 rounded-xl overflow-hidden border border-[#E4E4E7] bg-[#F4F4F5] aspect-[16/9]">
+        <div className="mt-8 rounded-xl overflow-hidden border border-[#E2E5EB] bg-[#F3F4F6] aspect-[16/9]">
           <SafeImage
             src={review.coverImageUrl}
             alt={review.title}

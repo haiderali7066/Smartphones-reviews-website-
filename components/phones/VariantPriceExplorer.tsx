@@ -1,14 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { SmartphoneDTO, SmartphoneVariant, VariantAvailability } from '@/lib/types';
-
-const AVAILABILITY_LABELS: Record<VariantAvailability, { label: string; tone: string }> = {
-  in_stock: { label: 'In Stock', tone: 'text-emerald-700' },
-  preorder: { label: 'Pre-order Open', tone: 'text-[#1D4ED8]' },
-  out_of_stock: { label: 'Out of Stock', tone: 'text-amber-700' },
-  discontinued: { label: 'Discontinued', tone: 'text-[#71717A]' },
-};
+import type { SmartphoneDTO, SmartphoneVariant } from '@/lib/types';
 
 function formatPrice(currency: string, amount: number): string {
   try {
@@ -60,23 +53,20 @@ export function VariantPriceExplorer({ phone }: { phone: SmartphoneDTO }) {
     );
   }
 
-  const avail = AVAILABILITY_LABELS[activeVariant.availability] || AVAILABILITY_LABELS.in_stock;
-
   return (
-    <div className="bg-white border border-[#E4E4E7] rounded-xl p-5 space-y-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E4E4E7] pb-4">
+    <div className="bg-white border border-[#E2E5EB] rounded-xl p-5 space-y-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E2E5EB] pb-4">
         <div>
-          <span className="text-xs text-[#52525B] block">Selected Configuration</span>
-          <p className="font-editorial text-xl font-semibold text-[#09090B] mt-0.5">
+          <span className="text-xs text-[#4B5563] block">Selected Configuration</span>
+          <p className="font-editorial text-xl font-semibold text-[#111827] mt-0.5">
             {activeVariant.ram} RAM · {activeVariant.storage}
           </p>
         </div>
-        <div className="text-right">
-          <span className={`text-xs font-semibold block ${avail.tone}`}>{avail.label}</span>
-          {activeVariant.sku && (
-            <span className="tabular-spec text-xs text-[#71717A]">SKU {activeVariant.sku}</span>
-          )}
-        </div>
+        {activeVariant.sku && (
+          <div className="text-right">
+            <span className="tabular-spec text-xs text-[#6B7280]">SKU {activeVariant.sku}</span>
+          </div>
+        )}
       </div>
 
       {/* Variant selector buttons */}

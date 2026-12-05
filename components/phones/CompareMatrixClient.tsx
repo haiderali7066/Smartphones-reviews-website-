@@ -268,11 +268,11 @@ export function CompareMatrixClient({
                       </div>
 
                       <Link href={`/phones/${phone.slug}`} className="block group">
-                        <div className="aspect-[4/3] w-full max-w-[180px] rounded-lg overflow-hidden bg-[#F4F4F5] border border-[#E4E4E7] mb-3">
+                        <div className="aspect-[4/3] w-full max-w-[200px] rounded-lg overflow-hidden bg-white border border-[#E2E5EB] p-2.5 mb-3 flex items-center justify-center">
                           <SafeImage
                             src={phone.thumbnailUrl}
                             alt={phone.name}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                           />
                         </div>
                         <span className="font-editorial text-base font-semibold text-[#09090B] group-hover:text-[#1D4ED8] block">

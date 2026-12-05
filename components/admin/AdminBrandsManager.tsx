@@ -173,6 +173,9 @@ export function AdminBrandsManager() {
             value={logoUrl}
             publicId={logoPublicId}
             folder="nexarena/brands"
+            aspectRatio="1:1"
+            imageFit="contain"
+            recommendedSize="Recommended: 400 × 400 px (1:1 square transparent PNG, SVG, or WebP) · Min 200 × 200 px. Used in Popular Brands & Directory."
             onChange={({ url, publicId }) => {
               setLogoUrl(url);
               setLogoPublicId(publicId || '');
@@ -208,7 +211,20 @@ export function AdminBrandsManager() {
 
         <div className="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-xl divide-y divide-[#E4E4E7]">
           {loading ? (
-            <p className="p-6 text-sm text-[#52525B]">Loading brands...</p>
+            <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading brands">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="p-4 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded bg-[#F4F4F5] shrink-0" />
+                    <div className="space-y-2">
+                      <div className="h-3.5 w-28 bg-[#E4E4E7] rounded" />
+                      <div className="h-2.5 w-36 bg-[#F4F4F5] rounded" />
+                    </div>
+                  </div>
+                  <div className="h-6 w-14 bg-[#F4F4F5] rounded" />
+                </div>
+              ))}
+            </div>
           ) : brands.length === 0 ? (
             <p className="p-6 text-sm text-[#52525B]">No brands saved in MongoDB yet.</p>
           ) : (

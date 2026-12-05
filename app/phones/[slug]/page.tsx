@@ -52,29 +52,29 @@ export default async function PhoneDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-xs text-[#52525B] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#09090B]">
+        <nav aria-label="Breadcrumb" className="text-xs text-[#4B5563] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#111827]">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/phones" className="hover:text-[#09090B]">
+          <Link href="/phones" className="hover:text-[#111827]">
             Phones
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#09090B] font-medium">{phone.name}</span>
+          <span className="text-[#111827] font-medium">{phone.name}</span>
         </nav>
 
         {/* Hero Split */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-[#F4F4F5] border border-[#E4E4E7] rounded-xl aspect-[4/3] overflow-hidden">
+            <div className="bg-white border border-[#E2E5EB] rounded-xl aspect-[4/3] p-6 overflow-hidden flex items-center justify-center">
               <SafeImage
                 src={phone.thumbnailUrl}
                 alt={phone.name}
                 fallbackLabel={phone.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
 
@@ -83,12 +83,12 @@ export default async function PhoneDetailPage({
                 {phone.gallery.map((img, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg aspect-[4/3] overflow-hidden"
+                    className="bg-white border border-[#E2E5EB] rounded-lg aspect-[4/3] p-2 overflow-hidden flex items-center justify-center"
                   >
                     <SafeImage
                       src={img.url}
                       alt={img.caption || `${phone.name} image ${idx + 1}`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                 ))}
@@ -98,12 +98,12 @@ export default async function PhoneDetailPage({
 
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B] mb-2">
-                <span>{phone.brandName}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563] mb-2">
+                <span className="font-semibold text-[#0044CC] uppercase tracking-[0.3px]">
+                  {phone.brandName}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-spec">Released {phone.releasedAt || phone.releaseYear}</span>
-                <span aria-hidden="true">·</span>
-                <span className="capitalize">{phone.availabilityStatus}</span>
                 {phone.isPreviewSample && (
                   <>
                     <span aria-hidden="true">·</span>

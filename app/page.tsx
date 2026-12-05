@@ -185,11 +185,11 @@ export default async function HomePage() {
 
       {/* 1. Hero Section — Flagship Spotlight */}
       <section className="bg-white border-b border-[#E2E5EB]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-y-4 lg:gap-x-10 items-center">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-y-5 lg:gap-x-12 items-center">
             {/* Eyebrow & Score */}
             <div className="lg:col-start-1 lg:col-end-8 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#EEF4FF] text-[#003399] text-[11px] leading-[14px] font-medium uppercase tracking-[0.3px]">
+              <span className="inline-flex items-center text-[11px] leading-[14px] font-semibold text-[#0044CC] uppercase tracking-[0.6px]">
                 Flagship Spotlight
               </span>
               {heroReview ? (
@@ -198,18 +198,19 @@ export default async function HomePage() {
                 </span>
               ) : heroPhone ? (
                 <span className="tabular-spec text-[12px] leading-[16px] font-medium text-[#4B5563] uppercase">
-                  {heroPhone.releaseYear} · {heroPhone.availabilityStatus}
+                  {heroPhone.brandName ? `${heroPhone.brandName} · ` : ''}
+                  {heroPhone.releaseYear}
                 </span>
               ) : null}
             </div>
 
             {/* Headline */}
-            <h1 className="lg:col-start-1 lg:col-end-8 text-[28px] leading-[34px] md:text-[36px] md:leading-[44px] font-semibold tracking-[-0.25px] md:tracking-[-0.5px] text-[#111827] headline-balance">
+            <h1 className="lg:col-start-1 lg:col-end-8 text-[28px] leading-[34px] md:text-[38px] md:leading-[46px] lg:text-[42px] lg:leading-[50px] font-semibold tracking-[-0.25px] md:tracking-[-0.5px] text-[#111827] headline-balance">
               {heroTitle}
             </h1>
 
             {/* Hero Showcase Image (between Headline & Copy on mobile; Right column on Desktop) */}
-            <div className="lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-end-6 bg-[#F7F8FA] border border-[#E2E5EB] rounded-md p-2 flex items-center justify-center h-52 sm:h-64 lg:h-80 overflow-hidden">
+            <div className="lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-end-6 bg-[#F7F8FA] border border-[#E2E5EB] rounded-lg p-4 sm:p-6 flex items-center justify-center h-56 sm:h-72 lg:h-[360px] overflow-hidden">
               <SafeImage
                 src={heroImageUrl}
                 alt={heroTitle}
@@ -276,8 +277,8 @@ export default async function HomePage() {
           id="popular-brands"
           className="bg-[#F3F4F6] border-b border-[#E2E5EB]"
         >
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6">
-            <div className="flex items-center justify-between mb-2.5">
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-5 md:py-7">
+            <div className="flex items-center justify-between mb-3">
               <h2 className="text-[15px] leading-[20px] font-semibold text-[#111827]">
                 Popular Brands
               </h2>
@@ -292,17 +293,27 @@ export default async function HomePage() {
             <div
               className={`grid grid-cols-2 sm:grid-cols-3 ${
                 brands.slice(0, 6).length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6'
-              } gap-2 md:gap-3`}
+              } gap-2.5 md:gap-3.5`}
             >
               {brands.slice(0, 6).map((brand) => (
                 <Link
                   key={brand._id}
                   href={`/phones?brand=${encodeURIComponent(brand.slug)}`}
-                  className="bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded px-3 py-2 min-h-[44px] flex items-center justify-between gap-2 transition-colors"
+                  className="bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-md px-3.5 py-2.5 min-h-[48px] flex items-center justify-between gap-2.5 transition-colors"
                 >
-                  <span className="text-[13px] leading-[18px] font-semibold text-[#111827] truncate">
-                    {brand.name}
-                  </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    {brand.logoUrl && (
+                      <SafeImage
+                        src={brand.logoUrl}
+                        alt=""
+                        compact
+                        className="w-5 h-5 object-contain shrink-0"
+                      />
+                    )}
+                    <span className="text-[13px] leading-[18px] font-semibold text-[#111827] truncate">
+                      {brand.name}
+                    </span>
+                  </div>
                   <span className="tabular-spec text-[12px] leading-[16px] font-medium text-[#4B5563] shrink-0">
                     {brand.phoneCount ?? 0}
                   </span>
@@ -314,7 +325,7 @@ export default async function HomePage() {
       )}
 
       {/* 3. Featured Smartphones */}
-      <section className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4">
+      <section className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 md:py-12 flex flex-col gap-5">
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">
             Featured Smartphones
@@ -328,16 +339,16 @@ export default async function HomePage() {
         </div>
 
         {featuredPhones.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {featuredPhones.map((phone) => (
               <article
                 key={phone._id}
-                className="bg-white border border-[#E2E5EB] rounded-md p-3 flex flex-col justify-between gap-2.5"
+                className="bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-lg p-3.5 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/phones/${phone.slug}`}
-                    className="w-20 h-20 bg-[#F7F8FA] rounded p-1 shrink-0 overflow-hidden block"
+                    className="w-20 h-20 bg-[#F7F8FA] border border-[#E2E5EB] rounded-md p-1.5 shrink-0 overflow-hidden block"
                   >
                     <SafeImage
                       src={phone.thumbnailUrl}
@@ -394,8 +405,8 @@ export default async function HomePage() {
 
       {/* 4. Latest Releases & Popular Smartphones */}
       <section className="bg-white border-y border-[#E2E5EB]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 md:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Latest Releases */}
             <div className="lg:col-span-7">
               <div className="flex items-center justify-between mb-3">
@@ -503,7 +514,7 @@ export default async function HomePage() {
       {/* 5. Featured Reviews */}
       <section
         id="featured-reviews"
-        className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
+        className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 md:py-12 flex flex-col gap-5"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">
@@ -574,7 +585,7 @@ export default async function HomePage() {
 
       {/* 6. Comparison Promo */}
       <section className="bg-[#EEF4FF] border-y border-[#0044CC]/20">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-7 md:py-9 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="max-w-2xl">
             <span className="text-[11px] leading-[14px] font-medium text-[#003399] uppercase tracking-[0.3px]">
               Spec Engine
@@ -599,7 +610,7 @@ export default async function HomePage() {
       {/* 7. Latest Tech News */}
       <section
         id="latest-news"
-        className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-4"
+        className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 md:py-12 flex flex-col gap-5"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-[18px] leading-[24px] md:text-[22px] md:leading-[28px] font-semibold tracking-[-0.1px] text-[#111827]">

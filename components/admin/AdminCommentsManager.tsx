@@ -107,8 +107,14 @@ export function AdminCommentsManager() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#E4E4E7] rounded-xl p-8 text-sm text-[#52525B]">
-          Loading comments...
+        <div className="space-y-3 animate-pulse" aria-label="Loading comments">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="bg-white border border-[#E4E4E7] rounded-xl p-4 space-y-3">
+              <div className="h-3 w-1/3 bg-[#E4E4E7] rounded" />
+              <div className="h-4 w-5/6 bg-[#F4F4F5] rounded" />
+              <div className="h-7 w-40 bg-[#F4F4F5] rounded" />
+            </div>
+          ))}
         </div>
       ) : comments.length === 0 ? (
         <div className="bg-white border border-[#E4E4E7] rounded-xl p-10 text-center text-sm text-[#52525B]">

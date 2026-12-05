@@ -43,7 +43,7 @@ const EMPTY_REVIEW: ReviewFormState = {
   tagIds: [],
   authorName: 'NEXARENA Lab',
   readTimeMinutes: 9,
-  coverImageUrl: '/images/review_camera_lab_1796399453089.jpg',
+  coverImageUrl: '',
   coverImagePublicId: '',
   excerpt: '',
   bodyText: '## Design & Display\n\nWrite your evaluation here.',
@@ -278,7 +278,17 @@ export function AdminReviewsManager() {
 
       <div className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-8 text-sm text-[#52525B]">Loading reviews...</div>
+          <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading reviews">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="p-4 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <div className="h-3.5 w-3/5 bg-[#E4E4E7] rounded" />
+                  <div className="h-2.5 w-1/3 bg-[#F4F4F5] rounded" />
+                </div>
+                <div className="h-7 w-24 bg-[#F4F4F5] rounded" />
+              </div>
+            ))}
+          </div>
         ) : reviews.length === 0 ? (
           <div className="p-10 text-center text-sm text-[#52525B]">
             No reviews in MongoDB yet.
@@ -476,6 +486,9 @@ export function AdminReviewsManager() {
                 value={form.coverImageUrl}
                 publicId={form.coverImagePublicId}
                 folder="nexarena/reviews"
+                aspectRatio="16:9"
+                imageFit="cover"
+                recommendedSize="Recommended: 1600 × 900 px (16:9 widescreen) — min 1200 × 675 px. Fits Featured Reviews cards & Review Hero banner cleanly."
                 onChange={({ url, publicId }) =>
                   setForm({
                     ...form,

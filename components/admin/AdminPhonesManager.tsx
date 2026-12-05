@@ -61,7 +61,7 @@ const EMPTY_FORM: PhoneFormState = {
   releasedAt: '',
   announcementSummary: '',
   availabilityStatus: 'available',
-  thumbnailUrl: '/images/phone_titan_ultra_1796399452682.jpg',
+  thumbnailUrl: '',
   thumbnailPublicId: '',
   ramOptionsText: '12 GB, 16 GB',
   storageOptionsText: '256 GB, 512 GB',
@@ -496,7 +496,21 @@ export function AdminPhonesManager() {
       {/* Smartphones Table */}
       <div className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-8 text-sm text-[#52525B]">Loading smartphones...</div>
+          <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading smartphones">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="p-4 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded bg-[#F4F4F5] shrink-0" />
+                  <div className="space-y-2">
+                    <div className="h-3.5 w-40 bg-[#E4E4E7] rounded" />
+                    <div className="h-2.5 w-28 bg-[#F4F4F5] rounded" />
+                  </div>
+                </div>
+                <div className="hidden sm:block h-3 w-20 bg-[#F4F4F5] rounded" />
+                <div className="h-7 w-28 bg-[#F4F4F5] rounded" />
+              </div>
+            ))}
+          </div>
         ) : phones.length === 0 ? (
           <div className="p-10 text-center space-y-3">
             <p className="text-sm font-medium text-[#09090B]">
@@ -691,6 +705,9 @@ export function AdminPhonesManager() {
                 value={form.thumbnailUrl}
                 publicId={form.thumbnailPublicId}
                 folder="nexarena/phones"
+                aspectRatio="4:3"
+                imageFit="contain"
+                recommendedSize="Recommended: 800 × 600 px (4:3 ratio) — clean studio product photo on neutral/transparent backdrop; min 600 × 450 px. Used in Homepage Spotlight, Phone Cards & Spec Sheet."
                 onChange={({ url, publicId }) =>
                   setForm({
                     ...form,

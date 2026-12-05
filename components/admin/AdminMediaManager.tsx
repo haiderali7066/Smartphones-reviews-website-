@@ -145,6 +145,21 @@ export function AdminMediaManager() {
         </label>
       </div>
 
+      <div className="bg-white border border-[#E4E4E7] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div className="bg-[#FAF9F6] border border-[#E4E4E7] rounded-lg p-3">
+          <p className="font-semibold text-[#09090B]">Smartphones (4:3 Studio)</p>
+          <p className="text-[#52525B] mt-0.5 tabular-spec">800 × 600 px · Clean product cutout</p>
+        </div>
+        <div className="bg-[#FAF9F6] border border-[#E4E4E7] rounded-lg p-3">
+          <p className="font-semibold text-[#09090B]">Reviews & News (16:9 Cover)</p>
+          <p className="text-[#52525B] mt-0.5 tabular-spec">1600 × 900 px · Hero & article cards</p>
+        </div>
+        <div className="bg-[#FAF9F6] border border-[#E4E4E7] rounded-lg p-3">
+          <p className="font-semibold text-[#09090B]">Brand Logos (1:1 Square)</p>
+          <p className="text-[#52525B] mt-0.5 tabular-spec">400 × 400 px · Transparent PNG/SVG</p>
+        </div>
+      </div>
+
       {uploading && (
         <div className="h-2 bg-[#F4F4F5] rounded-full overflow-hidden">
           <div
@@ -175,8 +190,23 @@ export function AdminMediaManager() {
       )}
 
       {loading ? (
-        <div className="bg-white border border-[#E4E4E7] rounded-xl p-8 text-sm text-[#52525B]">
-          Loading media assets...
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 animate-pulse"
+          aria-label="Loading media assets"
+        >
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div
+              key={i}
+              className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden"
+            >
+              <div className="aspect-[4/3] bg-[#F4F4F5]" />
+              <div className="p-4 space-y-2.5">
+                <div className="h-4 w-2/3 bg-[#E4E4E7] rounded" />
+                <div className="h-3 w-1/2 bg-[#F4F4F5] rounded" />
+                <div className="h-3 w-3/4 bg-[#F4F4F5] rounded" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : assets.length === 0 ? (
         <div className="bg-white border border-[#E4E4E7] rounded-xl p-10 text-center text-sm text-[#52525B]">

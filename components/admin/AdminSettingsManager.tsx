@@ -73,7 +73,23 @@ export function AdminSettingsManager() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#52525B]">Loading settings...</p>
+        <div
+          className="bg-white border border-[#E4E4E7] rounded-xl p-6 space-y-5 animate-pulse"
+          aria-label="Loading settings"
+        >
+          <div className="space-y-2">
+            <div className="h-3 w-28 bg-[#E4E4E7] rounded" />
+            <div className="h-9 w-full bg-[#F4F4F5] rounded-lg" />
+          </div>
+          <div className="space-y-2">
+            <div className="h-3 w-28 bg-[#E4E4E7] rounded" />
+            <div className="h-16 w-full bg-[#F4F4F5] rounded-lg" />
+          </div>
+          <div className="space-y-3 pt-2 border-t border-[#E4E4E7]">
+            <div className="h-10 w-full bg-[#F4F4F5] rounded" />
+            <div className="h-10 w-full bg-[#F4F4F5] rounded" />
+          </div>
+        </div>
       ) : (
         <form
           onSubmit={handleSave}

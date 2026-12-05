@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 interface AdminShellProps {
   children: ReactNode;
@@ -54,6 +54,23 @@ export function AdminShell({
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [liveDbConnected, setLiveDbConnected] = useState(dbConnected);
+  const [liveDbError, setLiveDbError] = useState(dbError);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/overview')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        setLiveDbConnected(Boolean(data.dbConnected));
+        setLiveDbError(data.dbError);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -222,8 +239,12 @@ export function AdminShell({
           </div>
 
           <div className="flex items-center gap-4 text-xs">
-            <span className={dbConnected ? 'text-emerald-700 font-medium' : 'text-amber-700 font-medium'}>
-              {dbConnected ? 'MongoDB Connected' : 'MongoDB Unconfigured'}
+            <span
+              className={
+                liveDbConnected ? 'text-emerald-700 font-medium' : 'text-amber-700 font-medium'
+              }
+            >
+              {liveDbConnected ? 'MongoDB Connected' : 'MongoDB Unconfigured'}
             </span>
             <span aria-hidden="true" className="text-[#E4E4E7]">|</span>
             <span
@@ -236,12 +257,12 @@ export function AdminShell({
           </div>
         </header>
 
-        {(!dbConnected || !cloudinaryConfigured) && (
+        {(!liveDbConnected || !cloudinaryConfigured) && (
           <div className="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 lg:px-8 py-3 text-xs text-amber-900 space-y-1">
-            {!dbConnected && (
+            {!liveDbConnected && (
               <p>
                 <strong>Database Persistence Offline:</strong>{' '}
-                {dbError || 'Configure MONGODB_URI in environment variables.'} Admin changes
+                {liveDbError || 'Configure MONGODB_URI in environment variables.'} Admin changes
                 will fail explicitly until MongoDB is connected.
               </p>
             )}
@@ -257,7 +278,7 @@ export function AdminShell({
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full">{children}</main>
       </div>
     </div>
   );

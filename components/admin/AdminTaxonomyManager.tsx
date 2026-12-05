@@ -220,7 +220,17 @@ export function AdminTaxonomyManager() {
 
           <div className="bg-white border border-[#E4E4E7] rounded-xl divide-y divide-[#E4E4E7]">
             {loading ? (
-              <p className="p-4 text-xs text-[#52525B]">Loading categories...</p>
+              <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading categories">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="p-3.5 flex items-center justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <div className="h-3.5 w-32 bg-[#E4E4E7] rounded" />
+                      <div className="h-2.5 w-44 bg-[#F4F4F5] rounded" />
+                    </div>
+                    <div className="h-6 w-12 bg-[#F4F4F5] rounded" />
+                  </div>
+                ))}
+              </div>
             ) : categories.length === 0 ? (
               <p className="p-4 text-xs text-[#52525B]">No categories in MongoDB yet.</p>
             ) : (
@@ -319,7 +329,17 @@ export function AdminTaxonomyManager() {
 
           <div className="bg-white border border-[#E4E4E7] rounded-xl divide-y divide-[#E4E4E7]">
             {loading ? (
-              <p className="p-4 text-xs text-[#52525B]">Loading tags...</p>
+              <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading tags">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="p-3.5 flex items-center justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <div className="h-3.5 w-28 bg-[#E4E4E7] rounded" />
+                      <div className="h-2.5 w-20 bg-[#F4F4F5] rounded" />
+                    </div>
+                    <div className="h-6 w-12 bg-[#F4F4F5] rounded" />
+                  </div>
+                ))}
+              </div>
             ) : tags.length === 0 ? (
               <p className="p-4 text-xs text-[#52525B]">No tags in MongoDB yet.</p>
             ) : (

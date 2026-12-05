@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { getAdminSession } from '@/lib/auth';
 import { isCloudinaryConfigured } from '@/lib/cloudinary';
-import { tryConnectDB } from '@/lib/mongodb';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,15 +16,14 @@ export default async function ProtectedAdminLayout({
     redirect('/admin/login');
   }
 
-  const dbAttempt = await tryConnectDB();
   const cloudinaryConfigured = isCloudinaryConfigured();
+  const dbConfigured = Boolean(process.env.MONGODB_URI);
 
   return (
     <AdminShell
       adminEmail={session.email}
       adminName={session.name}
-      dbConnected={dbAttempt.ok}
-      dbError={dbAttempt.error}
+      dbConnected={dbConfigured}
       cloudinaryConfigured={cloudinaryConfigured}
     >
       {children}

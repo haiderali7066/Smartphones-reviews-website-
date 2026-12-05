@@ -39,19 +39,6 @@ export const SPEC_ROW_DEFINITIONS: SpecRowDefinition[] = [
     getValue: (p) => cleanVal(p.specs?.launch?.released || p.releasedAt),
   },
   {
-    group: 'Launch',
-    label: 'Status',
-    getValue: (p) => {
-      const map: Record<string, string> = {
-        available: 'Available',
-        upcoming: 'Upcoming',
-        rumored: 'Rumored',
-        discontinued: 'Discontinued',
-      };
-      return map[p.availabilityStatus] || null;
-    },
-  },
-  {
     group: 'Network',
     label: 'Technology',
     getValue: (p) => cleanVal(p.specs?.network?.technology),

@@ -8,7 +8,7 @@ export function PreviewNoticeBanner({ meta }: { meta: DataMeta }) {
 
   return (
     <div className="border-b border-[#E2E5EB] bg-[#F3F4F6] text-[#4B5563]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <p className="leading-relaxed">
           <span className="font-semibold text-[#111827]">Preview Sample Mode:</span>{' '}
           Showing illustrative editorial devices and reviews because{' '}

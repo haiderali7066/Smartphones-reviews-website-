@@ -30,7 +30,7 @@ const EMPTY_NEWS: NewsFormState = {
   linkedPhoneIds: [],
   authorName: 'NEXARENA Desk',
   readTimeMinutes: 4,
-  coverImageUrl: '/images/news_silicon_chip_1796399454418.jpg',
+  coverImageUrl: '',
   coverImagePublicId: '',
   excerpt: '',
   body: '',
@@ -207,7 +207,17 @@ export function AdminNewsManager() {
 
       <div className="bg-white border border-[#E4E4E7] rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-8 text-sm text-[#52525B]">Loading news articles...</div>
+          <div className="divide-y divide-[#E4E4E7] animate-pulse" aria-label="Loading news articles">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="p-4 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <div className="h-3.5 w-3/5 bg-[#E4E4E7] rounded" />
+                  <div className="h-2.5 w-1/3 bg-[#F4F4F5] rounded" />
+                </div>
+                <div className="h-7 w-20 bg-[#F4F4F5] rounded" />
+              </div>
+            ))}
+          </div>
         ) : articles.length === 0 ? (
           <div className="p-10 text-center text-sm text-[#52525B]">
             No news articles in MongoDB yet.
@@ -322,6 +332,9 @@ export function AdminNewsManager() {
                 value={form.coverImageUrl}
                 publicId={form.coverImagePublicId}
                 folder="nexarena/news"
+                aspectRatio="16:9"
+                imageFit="cover"
+                recommendedSize="Recommended: 1600 × 900 px (16:9 widescreen) — min 1200 × 675 px. Fits Homepage Lead News, News Cards & Article Hero cleanly without cropping key subjects."
                 onChange={({ url, publicId }) =>
                   setForm({
                     ...form,

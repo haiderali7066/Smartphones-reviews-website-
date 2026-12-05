@@ -17,30 +17,30 @@ export default async function BrandsPage() {
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
-        <div className="border-b border-[#E4E4E7] pb-6">
-          <p className="text-xs font-medium text-[#52525B] uppercase tracking-wide">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-8">
+        <div className="border-b border-[#E2E5EB] pb-6">
+          <p className="text-xs font-semibold text-[#0044CC] uppercase tracking-[0.4px]">
             Directory
           </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#09090B] mt-1.5">
+          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#111827] mt-1.5">
             Smartphone Manufacturers
           </h1>
-          <p className="text-sm text-[#52525B] mt-2 max-w-2xl">
+          <p className="text-sm text-[#4B5563] mt-2 max-w-2xl">
             Browse hardware manufacturers indexed in the NEXARENA specification database.
           </p>
         </div>
 
         {brands.length === 0 ? (
-          <div className="bg-white border border-[#E4E4E7] rounded-xl p-12 text-center text-sm text-[#52525B]">
+          <div className="bg-white border border-[#E2E5EB] rounded-xl p-12 text-center text-sm text-[#4B5563]">
             No brands added yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {brands.map((brand) => (
               <Link
                 key={brand._id}
                 href={`/phones?brand=${encodeURIComponent(brand.slug)}`}
-                className="bg-white border border-[#E4E4E7] rounded-xl p-6 hover:border-[#1D4ED8] transition-colors flex flex-col justify-between gap-4"
+                className="bg-white border border-[#E2E5EB] rounded-xl p-6 hover:border-[#0044CC] transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 export function SiteFooter() {
   return (
     <footer className="bg-[#111827] text-[#F9FAFB] border-t border-[#E2E5EB]/20 mt-auto">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 md:py-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8 pb-6 border-b border-white/15">
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2">
