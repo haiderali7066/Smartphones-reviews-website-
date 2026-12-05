@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { isValidObjectId } from '@/lib/validators';
 import { Comment } from '@/models/Comment';
 
@@ -36,6 +37,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Comment not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache('public:comments:');
     return NextResponse.json({ comment: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to moderate comment.');
@@ -61,6 +63,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Comment not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache('public:comments:');
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, 'Failed to delete comment.');

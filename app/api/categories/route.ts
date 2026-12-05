@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { getPublicCategories } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { sanitizeOptionalString, sanitizeString, slugify } from '@/lib/validators';
 import { Category } from '@/models/Category';
 
@@ -39,6 +40,7 @@ export async function POST(req: Request) {
       scope,
     });
 
+    invalidatePublicCache();
     return NextResponse.json({ category: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to create category.');

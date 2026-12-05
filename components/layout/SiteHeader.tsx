@@ -37,11 +37,16 @@ const EMPTY_SEARCH: QuickSearchResults = {
   articles: [],
 };
 
-export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
+let sessionNavBrandsCache: NavBrandItem[] | null = null;
+
+export function SiteHeader({ initialBrands = [] }: { initialBrands?: NavBrandItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const { items: compareItems } = useCompare();
   const { currency, setCurrency } = useCurrency();
+  const [brands, setBrands] = useState<NavBrandItem[]>(
+    initialBrands.length > 0 ? initialBrands : sessionNavBrandsCache || []
+  );
 
   const [phonesOpen, setPhonesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -74,6 +79,30 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
       setMobilePhonesOpen(true);
     }
   }, [pathname]);
+
+  // Lazily populate Phones dropdown brands without blocking root layout SSR
+  useEffect(() => {
+    if (brands.length > 0) return;
+    let active = true;
+    fetch('/api/brands')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.brands) return;
+        const mapped: NavBrandItem[] = (data.brands as Array<{ name: string; slug: string; phoneCount?: number }>)
+          .slice(0, 8)
+          .map((b) => ({
+            name: b.name,
+            slug: b.slug,
+            phoneCount: b.phoneCount ?? 0,
+          }));
+        sessionNavBrandsCache = mapped;
+        setBrands(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [brands.length]);
 
   // Outside click and Escape key handling for dropdown, drawer, and search overlay
   useEffect(() => {

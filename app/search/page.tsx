@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { NewsCard } from '@/components/editorial/NewsCard';
 import { ReviewCard } from '@/components/editorial/ReviewCard';
 import { PhoneCard } from '@/components/phones/PhoneCard';
+import { SearchResultsSkeleton } from '@/components/ui/PublicSkeletons';
 import type { NewsArticleDTO, ReviewDTO, SmartphoneDTO } from '@/lib/types';
 
 function SearchClient() {
@@ -73,7 +74,9 @@ function SearchClient() {
         </p>
       </div>
 
-      {!loading && total === 0 ? (
+      {loading ? (
+        <SearchResultsSkeleton />
+      ) : total === 0 ? (
         <div className="bg-white border border-[#E2E5EB] rounded-lg p-12 text-center">
           <h2 className="text-xl font-semibold text-[#111827]">
             No matching results
@@ -132,8 +135,12 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-12 text-sm text-[#4B5563]">
-          Loading search index...
+        <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-8">
+          <div className="border-b border-[#E2E5EB] pb-6 space-y-4 animate-pulse">
+            <div className="h-8 w-52 bg-[#E2E5EB] rounded" />
+            <div className="h-11 max-w-2xl bg-white border border-[#E2E5EB] rounded-lg" />
+          </div>
+          <SearchResultsSkeleton />
         </div>
       }
     >

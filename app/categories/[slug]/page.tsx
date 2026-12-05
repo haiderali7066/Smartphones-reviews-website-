@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { NewsCard } from '@/components/editorial/NewsCard';
 import { ReviewCard } from '@/components/editorial/ReviewCard';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
+import { EditorialFeedSkeleton } from '@/components/ui/PublicSkeletons';
 import {
   getPublicCategories,
   getPublishedNews,
@@ -11,12 +13,7 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-export default async function CategoryArchivePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+async function CategoryArchiveLoader({ slug }: { slug: string }) {
   const [{ categories, meta }, { reviews }, { articles }] = await Promise.all([
     getPublicCategories(),
     getPublishedReviews(),
@@ -34,7 +31,7 @@ export default async function CategoryArchivePage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-10">
+      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-10">
         <div className="border-b border-[#E4E4E7] pb-6">
           <Link href="/reviews" className="text-xs text-[#1D4ED8] hover:underline">
             ← All Editorial Coverage
@@ -80,5 +77,29 @@ export default async function CategoryArchivePage({
         )}
       </div>
     </>
+  );
+}
+
+export default async function CategoryArchivePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12 space-y-10">
+          <div className="border-b border-[#E4E4E7] pb-6 space-y-3 animate-pulse">
+            <div className="h-3.5 w-36 bg-[#EEF4FF] rounded" />
+            <div className="h-9 w-64 bg-[#E2E5EB] rounded" />
+          </div>
+          <EditorialFeedSkeleton />
+        </div>
+      }
+    >
+      <CategoryArchiveLoader slug={slug} />
+    </Suspense>
   );
 }

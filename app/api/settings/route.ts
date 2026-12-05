@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { getSiteSettings } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { sanitizeOptionalString, sanitizeString } from '@/lib/validators';
 import { SiteSettings } from '@/models/SiteSettings';
 
@@ -38,6 +39,7 @@ export async function PUT(req: Request) {
       { upsert: true, new: true }
     ).lean();
 
+    invalidatePublicCache();
     return NextResponse.json({ settings: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to save site settings.');

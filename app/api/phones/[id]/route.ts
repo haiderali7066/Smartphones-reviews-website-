@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import {
   isValidObjectId,
   sanitizeOptionalString,
@@ -116,6 +117,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Smartphone not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ phone: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to update smartphone.');
@@ -141,6 +143,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Smartphone not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, 'Failed to delete smartphone.');

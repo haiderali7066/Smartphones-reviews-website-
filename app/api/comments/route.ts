@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { getAdminSession, getReaderSession, verifySameOrigin } from '@/lib/auth';
 import { tryConnectDB, requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { sanitizeString } from '@/lib/validators';
 import { Comment } from '@/models/Comment';
 import { SiteSettings } from '@/models/SiteSettings';
@@ -136,6 +137,10 @@ export async function POST(req: Request) {
       body: content,
       status: initialStatus,
     });
+
+    if (initialStatus === 'approved') {
+      invalidatePublicCache('public:comments:');
+    }
 
     return NextResponse.json(
       {

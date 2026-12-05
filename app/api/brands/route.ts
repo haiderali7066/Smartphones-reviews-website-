@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { getPublishedBrands } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import {
   sanitizeOptionalString,
   sanitizeSafeUrl,
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
       featured: Boolean(body.featured),
     });
 
+    invalidatePublicCache();
     return NextResponse.json({ brand: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to create brand.');

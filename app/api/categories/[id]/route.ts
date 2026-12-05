@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { isValidObjectId, sanitizeOptionalString, sanitizeString, slugify } from '@/lib/validators';
 import { Category } from '@/models/Category';
 import { NewsArticle } from '@/models/NewsArticle';
@@ -47,6 +48,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Category not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ category: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to update category.');
@@ -86,6 +88,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Category not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, 'Failed to delete category.');

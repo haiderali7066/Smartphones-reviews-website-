@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import {
   getPublishedBrands,
   getPublishedNews,
-  getPublishedPhones,
+  getPublishedPhoneCards,
   getPublishedReviews,
 } from '@/lib/data-service';
 import { sanitizeString } from '@/lib/validators';
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   const q = sanitizeString(searchParams.get('q'), 120).toLowerCase();
 
   const [{ phones, meta }, { reviews }, { articles }, { brands }] = await Promise.all([
-    getPublishedPhones(),
+    getPublishedPhoneCards(),
     getPublishedReviews(),
     getPublishedNews(),
     getPublishedBrands(),

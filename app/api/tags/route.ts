@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { getPublicTags } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { sanitizeOptionalString, sanitizeString, slugify } from '@/lib/validators';
 import { Tag } from '@/models/Tag';
 
@@ -30,6 +31,7 @@ export async function POST(req: Request) {
       description: sanitizeOptionalString(body.description, 300) || '',
     });
 
+    invalidatePublicCache();
     return NextResponse.json({ tag: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to create tag.');

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { CommentsSection } from '@/components/editorial/CommentsSection';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
+import { ArticleDetailSkeleton } from '@/components/ui/PublicSkeletons';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
   getApprovedComments,
@@ -11,12 +13,37 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-export default async function NewsDetailPage({
-  params,
+async function NewsCommentsLoader({
+  articleId,
+  articleTitle,
+  articleSlug,
+  commentsEnabled,
+  publicRegistrationEnabled,
+  dbConnected,
 }: {
-  params: Promise<{ slug: string }>;
+  articleId: string;
+  articleTitle: string;
+  articleSlug: string;
+  commentsEnabled: boolean;
+  publicRegistrationEnabled: boolean;
+  dbConnected: boolean;
 }) {
-  const { slug } = await params;
+  const comments = await getApprovedComments('news', articleId);
+  return (
+    <CommentsSection
+      targetType="news"
+      targetId={articleId}
+      targetTitle={articleTitle}
+      targetSlug={articleSlug}
+      initialComments={comments}
+      commentsEnabled={commentsEnabled}
+      publicRegistrationEnabled={publicRegistrationEnabled}
+      dbConnected={dbConnected}
+    />
+  );
+}
+
+async function NewsDetailLoader({ slug }: { slug: string }) {
   const [{ article, meta }, { settings }] = await Promise.all([
     getNewsBySlug(slug),
     getSiteSettings(),
@@ -26,7 +53,6 @@ export default async function NewsDetailPage({
     notFound();
   }
 
-  const comments = await getApprovedComments('news', article._id);
   const dateStr = article.publishedAt
     ? new Date(article.publishedAt).toLocaleDateString('en-US', {
         month: 'long',
@@ -38,7 +64,7 @@ export default async function NewsDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <article className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <article className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" className="text-xs text-[#4B5563] flex items-center gap-2 mb-6">
           <Link href="/" className="hover:text-[#111827]">
             Home
@@ -127,17 +153,35 @@ export default async function NewsDetailPage({
           </div>
         )}
 
-        <CommentsSection
-          targetType="news"
-          targetId={article._id}
-          targetTitle={article.title}
-          targetSlug={article.slug}
-          initialComments={comments}
-          commentsEnabled={settings.commentsEnabled}
-          publicRegistrationEnabled={settings.publicRegistrationEnabled}
-          dbConnected={meta.dbConnected}
-        />
+        <Suspense
+          fallback={
+            <div className="mt-10 h-32 bg-white border border-[#E2E5EB] rounded-xl animate-pulse" />
+          }
+        >
+          <NewsCommentsLoader
+            articleId={article._id}
+            articleTitle={article.title}
+            articleSlug={article.slug}
+            commentsEnabled={settings.commentsEnabled}
+            publicRegistrationEnabled={settings.publicRegistrationEnabled}
+            dbConnected={meta.dbConnected}
+          />
+        </Suspense>
       </article>
     </>
+  );
+}
+
+export default async function NewsDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  return (
+    <Suspense fallback={<ArticleDetailSkeleton />}>
+      <NewsDetailLoader slug={slug} />
+    </Suspense>
   );
 }

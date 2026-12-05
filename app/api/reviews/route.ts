@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { getAdminSession, requireAdminApi } from '@/lib/auth';
 import { getPublishedReviews } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import {
   computeOverallScore,
   isValidObjectId,
@@ -102,6 +103,7 @@ export async function POST(req: Request) {
       publishedAt: body.status === 'draft' ? undefined : new Date(),
     });
 
+    invalidatePublicCache();
     return NextResponse.json({ review: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to create review.');

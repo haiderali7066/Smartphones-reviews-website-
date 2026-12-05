@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Poppins, Source_Code_Pro } from 'next/font/google';
-import type { ReactNode } from 'react';
+import { type ReactNode, Suspense } from 'react';
 import { CurrencyProvider } from '@/components/currency/CurrencyContext';
 import { SiteChrome } from '@/components/layout/SiteChrome';
+import { TrendingBanner, TrendingBarSkeleton } from '@/components/layout/TrendingBanner';
 import { CompareProvider } from '@/components/phones/CompareContext';
-import { getPublishedBrands, getTrendingHeadline } from '@/lib/data-service';
 import './globals.css';
 
 const poppins = Poppins({
@@ -20,8 +20,6 @@ const sourceCodePro = Source_Code_Pro({
   display: 'swap',
   weight: ['500', '600'],
 });
-
-export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
@@ -44,18 +42,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [trending, brandsResult] = await Promise.all([
-    getTrendingHeadline().catch(() => null),
-    getPublishedBrands().catch(() => ({ brands: [] })),
-  ]);
-
-  const navBrands = brandsResult.brands.slice(0, 8).map((b) => ({
-    name: b.name,
-    slug: b.slug,
-    phoneCount: b.phoneCount ?? 0,
-  }));
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
@@ -64,7 +51,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="bg-[#F7F8FA] text-[#111827] antialiased">
         <CurrencyProvider>
           <CompareProvider>
-            <SiteChrome trending={trending} brands={navBrands}>
+            <SiteChrome
+              trendingSlot={
+                <Suspense fallback={<TrendingBarSkeleton />}>
+                  <TrendingBanner />
+                </Suspense>
+              }
+            >
               {children}
             </SiteChrome>
           </CompareProvider>

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { isValidObjectId, sanitizeString, sanitizeVariants } from '@/lib/validators';
 import { Smartphone } from '@/models/Smartphone';
 
@@ -57,6 +58,7 @@ export async function POST(
     }
 
     await phone.save();
+    invalidatePublicCache();
     return NextResponse.json({ phone, variants: phone.variants }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to add variant.');
@@ -123,6 +125,7 @@ export async function PATCH(
     }
 
     await phone.save();
+    invalidatePublicCache();
     return NextResponse.json({ phone, variants: phone.variants });
   } catch (err) {
     return handleApiError(err, 'Failed to update variant.');
@@ -159,6 +162,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Smartphone not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ phone, variants: phone.variants });
   } catch (err) {
     return handleApiError(err, 'Failed to delete variant.');

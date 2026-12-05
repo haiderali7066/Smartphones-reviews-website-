@@ -3,6 +3,7 @@ import { handleApiError } from '@/lib/api-helpers';
 import { getAdminSession, requireAdminApi } from '@/lib/auth';
 import { getPublishedPhones } from '@/lib/data-service';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import {
   isValidObjectId,
   sanitizeOptionalString,
@@ -147,6 +148,7 @@ export async function POST(req: Request) {
       status: body.status === 'draft' ? 'draft' : 'published',
     });
 
+    invalidatePublicCache();
     return NextResponse.json({ phone: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err, 'Failed to create smartphone.');

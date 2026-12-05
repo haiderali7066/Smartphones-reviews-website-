@@ -94,7 +94,11 @@ export default function ReaderAccountPage() {
         </div>
 
         {loading ? (
-          <p className="text-sm text-[#52525B]">Checking account status...</p>
+          <div className="space-y-3 animate-pulse" aria-label="Checking account status">
+            <div className="h-10 bg-[#F4F4F5] rounded-lg" />
+            <div className="h-10 bg-[#F4F4F5] rounded-lg" />
+            <div className="h-10 bg-[#1D4ED8]/20 rounded-lg" />
+          </div>
         ) : !dbConnected ? (
           <div className="bg-[#F4F4F5] border border-[#E4E4E7] rounded-lg p-4 text-sm text-[#3F3F46]">
             Reader accounts require a configured MongoDB connection. Currently running in

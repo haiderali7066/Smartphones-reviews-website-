@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { CommentsSection } from '@/components/editorial/CommentsSection';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
+import { ArticleDetailSkeleton } from '@/components/ui/PublicSkeletons';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
   getApprovedComments,
@@ -11,12 +13,37 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-export default async function ReviewDetailPage({
-  params,
+async function ReviewCommentsLoader({
+  reviewId,
+  reviewTitle,
+  reviewSlug,
+  commentsEnabled,
+  publicRegistrationEnabled,
+  dbConnected,
 }: {
-  params: Promise<{ slug: string }>;
+  reviewId: string;
+  reviewTitle: string;
+  reviewSlug: string;
+  commentsEnabled: boolean;
+  publicRegistrationEnabled: boolean;
+  dbConnected: boolean;
 }) {
-  const { slug } = await params;
+  const comments = await getApprovedComments('review', reviewId);
+  return (
+    <CommentsSection
+      targetType="review"
+      targetId={reviewId}
+      targetTitle={reviewTitle}
+      targetSlug={reviewSlug}
+      initialComments={comments}
+      commentsEnabled={commentsEnabled}
+      publicRegistrationEnabled={publicRegistrationEnabled}
+      dbConnected={dbConnected}
+    />
+  );
+}
+
+async function ReviewDetailLoader({ slug }: { slug: string }) {
   const [{ review, meta }, { settings }] = await Promise.all([
     getReviewBySlug(slug),
     getSiteSettings(),
@@ -26,7 +53,6 @@ export default async function ReviewDetailPage({
     notFound();
   }
 
-  const comments = await getApprovedComments('review', review._id);
   const dateStr = review.publishedAt
     ? new Date(review.publishedAt).toLocaleDateString('en-US', {
         month: 'long',
@@ -47,7 +73,7 @@ export default async function ReviewDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <article className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <article className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
         <nav aria-label="Breadcrumb" className="text-xs text-[#4B5563] flex items-center gap-2 mb-6">
           <Link href="/" className="hover:text-[#111827]">
             Home
@@ -223,17 +249,35 @@ export default async function ReviewDetailPage({
           </aside>
         </div>
 
-        <CommentsSection
-          targetType="review"
-          targetId={review._id}
-          targetTitle={review.title}
-          targetSlug={review.slug}
-          initialComments={comments}
-          commentsEnabled={settings.commentsEnabled}
-          publicRegistrationEnabled={settings.publicRegistrationEnabled}
-          dbConnected={meta.dbConnected}
-        />
+        <Suspense
+          fallback={
+            <div className="mt-10 h-32 bg-white border border-[#E2E5EB] rounded-xl animate-pulse" />
+          }
+        >
+          <ReviewCommentsLoader
+            reviewId={review._id}
+            reviewTitle={review.title}
+            reviewSlug={review.slug}
+            commentsEnabled={settings.commentsEnabled}
+            publicRegistrationEnabled={settings.publicRegistrationEnabled}
+            dbConnected={meta.dbConnected}
+          />
+        </Suspense>
       </article>
     </>
+  );
+}
+
+export default async function ReviewDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  return (
+    <Suspense fallback={<ArticleDetailSkeleton />}>
+      <ReviewDetailLoader slug={slug} />
+    </Suspense>
   );
 }

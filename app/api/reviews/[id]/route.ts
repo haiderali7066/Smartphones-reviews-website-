@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import {
   computeOverallScore,
   isValidObjectId,
@@ -92,6 +93,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Review not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ review: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to update review.');
@@ -117,6 +119,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Review not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, 'Failed to delete review.');

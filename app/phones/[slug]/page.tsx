@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { CommentsSection } from '@/components/editorial/CommentsSection';
 import { CompareButton } from '@/components/phones/CompareButton';
 import { PhoneStartingPrice } from '@/components/phones/PhoneStartingPrice';
 import { VariantPriceExplorer } from '@/components/phones/VariantPriceExplorer';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
+import { PhoneDetailSkeleton } from '@/components/ui/PublicSkeletons';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
   getApprovedComments,
@@ -17,12 +19,37 @@ import { SPEC_ROW_DEFINITIONS } from '@/lib/spec-rows';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PhoneDetailPage({
-  params,
+async function PhoneCommentsLoader({
+  phoneId,
+  phoneName,
+  phoneSlug,
+  commentsEnabled,
+  publicRegistrationEnabled,
+  dbConnected,
 }: {
-  params: Promise<{ slug: string }>;
+  phoneId: string;
+  phoneName: string;
+  phoneSlug: string;
+  commentsEnabled: boolean;
+  publicRegistrationEnabled: boolean;
+  dbConnected: boolean;
 }) {
-  const { slug } = await params;
+  const comments = await getApprovedComments('phone', phoneId);
+  return (
+    <CommentsSection
+      targetType="phone"
+      targetId={phoneId}
+      targetTitle={phoneName}
+      targetSlug={phoneSlug}
+      initialComments={comments}
+      commentsEnabled={commentsEnabled}
+      publicRegistrationEnabled={publicRegistrationEnabled}
+      dbConnected={dbConnected}
+    />
+  );
+}
+
+async function PhoneDetailLoader({ slug }: { slug: string }) {
   const [{ phone, meta }, { reviews }, { articles }, { settings }] = await Promise.all([
     getPhoneBySlug(slug),
     getPublishedReviews(),
@@ -40,9 +67,7 @@ export default async function PhoneDetailPage({
   const relatedNews = articles.filter((a) =>
     (a.linkedPhones || []).some((lp) => lp.slug === phone.slug)
   );
-  const comments = await getApprovedComments('phone', phone._id);
 
-  // Group specification rows preserving non-empty rows cleanly
   const specGroups = new Map<string, Array<{ label: string; value: string | null }>>();
   for (const def of SPEC_ROW_DEFINITIONS) {
     const val = def.getValue(phone);
@@ -53,8 +78,7 @@ export default async function PhoneDetailPage({
   return (
     <>
       <PreviewNoticeBanner meta={meta} />
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
-        {/* Breadcrumb */}
+      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-10 space-y-12">
         <nav aria-label="Breadcrumb" className="text-xs text-[#4B5563] flex items-center gap-2">
           <Link href="/" className="hover:text-[#111827]">
             Home
@@ -67,7 +91,6 @@ export default async function PhoneDetailPage({
           <span className="text-[#111827] font-medium">{phone.name}</span>
         </nav>
 
-        {/* Hero Split */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white border border-[#E2E5EB] rounded-xl aspect-[4/3] p-6 overflow-hidden flex items-center justify-center">
@@ -141,7 +164,6 @@ export default async function PhoneDetailPage({
               </div>
             </div>
 
-            {/* Key Hardware Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { label: 'Display', value: phone.highlights?.display },
@@ -163,12 +185,10 @@ export default async function PhoneDetailPage({
               ))}
             </div>
 
-            {/* Interactive Variants & Regional Pricing */}
             <VariantPriceExplorer phone={phone} />
           </div>
         </section>
 
-        {/* Full Categorized Technical Specification Sheet */}
         <section className="space-y-4">
           <div className="border-b border-[#E4E4E7] pb-3">
             <h2 className="font-editorial text-2xl font-semibold text-[#09090B]">
@@ -210,7 +230,6 @@ export default async function PhoneDetailPage({
           </div>
         </section>
 
-        {/* Related News Coverage */}
         {relatedNews.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-editorial text-xl font-semibold text-[#09090B]">
@@ -233,17 +252,35 @@ export default async function PhoneDetailPage({
           </section>
         )}
 
-        <CommentsSection
-          targetType="phone"
-          targetId={phone._id}
-          targetTitle={phone.name}
-          targetSlug={phone.slug}
-          initialComments={comments}
-          commentsEnabled={settings.commentsEnabled}
-          publicRegistrationEnabled={settings.publicRegistrationEnabled}
-          dbConnected={meta.dbConnected}
-        />
+        <Suspense
+          fallback={
+            <div className="h-32 bg-white border border-[#E2E5EB] rounded-xl animate-pulse" />
+          }
+        >
+          <PhoneCommentsLoader
+            phoneId={phone._id}
+            phoneName={phone.name}
+            phoneSlug={phone.slug}
+            commentsEnabled={settings.commentsEnabled}
+            publicRegistrationEnabled={settings.publicRegistrationEnabled}
+            dbConnected={meta.dbConnected}
+          />
+        </Suspense>
       </div>
     </>
+  );
+}
+
+export default async function PhoneDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  return (
+    <Suspense fallback={<PhoneDetailSkeleton />}>
+      <PhoneDetailLoader slug={slug} />
+    </Suspense>
   );
 }

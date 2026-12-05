@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-helpers';
 import { requireAdminApi } from '@/lib/auth';
 import { requireDB } from '@/lib/mongodb';
+import { invalidatePublicCache } from '@/lib/public-cache';
 import { isValidObjectId, sanitizeOptionalString, sanitizeString, slugify } from '@/lib/validators';
 import { NewsArticle } from '@/models/NewsArticle';
 import { Review } from '@/models/Review';
@@ -42,6 +43,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Tag not found.' }, { status: 404 });
     }
 
+    invalidatePublicCache();
     return NextResponse.json({ tag: updated });
   } catch (err) {
     return handleApiError(err, 'Failed to update tag.');
@@ -73,6 +75,7 @@ export async function DELETE(
       NewsArticle.updateMany({ tagIds: id }, { $pull: { tagIds: id } }),
     ]);
 
+    invalidatePublicCache();
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err, 'Failed to delete tag.');
