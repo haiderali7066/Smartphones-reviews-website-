@@ -4,7 +4,9 @@ import { Check, Copy, Plus, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { useCurrency } from '@/components/currency/CurrencyContext';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { formatStartingPriceInCurrency } from '@/lib/currency';
 import { SPEC_ROW_DEFINITIONS } from '@/lib/spec-rows';
 import type { SmartphoneDTO } from '@/lib/types';
 import { useCompare } from './CompareContext';
@@ -20,6 +22,7 @@ export function CompareMatrixClient({
 }: CompareMatrixClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { currency } = useCurrency();
   const { items, addOrTogglePhone, removePhone, replacePhone } = useCompare();
 
   const [diffOnly, setDiffOnly] = useState(false);
@@ -113,12 +116,14 @@ export function CompareMatrixClient({
     >();
 
     for (const def of SPEC_ROW_DEFINITIONS) {
-      const values = activePhones.map((phone) => def.getValue(phone));
+      const values = activePhones.map((phone) =>
+        def.label === 'Starting Price'
+          ? formatStartingPriceInCurrency(phone, currency)
+          : def.getValue(phone)
+      );
       const nonEmpty = values.filter((v): v is string => v !== null);
       if (nonEmpty.length === 0 && activePhones.length > 0) {
-        // Skip rows where every selected phone lacks that spec entirely, OR keep if at least one has it
-        // Wait: requirement says "Compare all available technical specifications. Handle missing specifications without inventing values."
-        // Showing rows where at least one device has data (or keeping core specs) and rendering "Not specified" for missing devices is super clean!
+        // Keeping spec groups clean when all selected phones omit a field
       }
       const uniqueNormalized = new Set(values.map((v) => (v ?? 'Not specified').toLowerCase()));
       const differs = activePhones.length > 1 && uniqueNormalized.size > 1;
@@ -131,7 +136,7 @@ export function CompareMatrixClient({
     }
 
     return Array.from(groups.entries());
-  }, [activePhones, diffOnly]);
+  }, [activePhones, diffOnly, currency]);
 
   const availableToAdd = catalog.filter(
     (c) => !activePhones.some((p) => p.slug === c.slug)

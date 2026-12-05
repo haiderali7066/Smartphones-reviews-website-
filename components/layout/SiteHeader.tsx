@@ -13,7 +13,9 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useCurrency } from '@/components/currency/CurrencyContext';
 import { useCompare } from '@/components/phones/CompareContext';
+import { isSupportedCurrency, SUPPORTED_CURRENCIES } from '@/lib/currency';
 
 export interface NavBrandItem {
   name: string;
@@ -39,6 +41,7 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const { items: compareItems } = useCompare();
+  const { currency, setCurrency } = useCurrency();
 
   const [phonesOpen, setPhonesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -357,8 +360,29 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
             </Link>
           </nav>
 
-          {/* Right: Search Trigger + Mobile Menu Drawer Button */}
+          {/* Right: Currency Selector + Search Trigger + Mobile Menu Drawer Button */}
           <div className="flex items-center justify-end gap-2">
+            <label className="sr-only" htmlFor="header-currency-select">
+              Display currency
+            </label>
+            <select
+              id="header-currency-select"
+              value={currency}
+              onChange={(e) => {
+                if (isSupportedCurrency(e.target.value)) {
+                  setCurrency(e.target.value);
+                }
+              }}
+              aria-label="Display currency"
+              className="hidden sm:inline-block h-10 px-2.5 rounded border border-[#E2E5EB] bg-white hover:border-[#0044CC] text-[12px] font-semibold text-[#111827] focus:outline-none focus:border-[#0044CC] transition-colors cursor-pointer"
+            >
+              {SUPPORTED_CURRENCIES.map((code) => (
+                <option key={code} value={code}>
+                  {code}
+                </option>
+              ))}
+            </select>
+
             <button
               type="button"
               onClick={() => {
@@ -436,7 +460,7 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
             </button>
           </div>
 
-          <div className="p-4 border-b border-[#E2E5EB]">
+          <div className="p-4 border-b border-[#E2E5EB] space-y-2.5">
             <button
               type="button"
               onClick={() => {
@@ -448,6 +472,32 @@ export function SiteHeader({ brands = [] }: { brands?: NavBrandItem[] }) {
               <Search className="w-4 h-4 text-[#6B7280] shrink-0" aria-hidden="true" />
               <span>Search phones, brands, reviews...</span>
             </button>
+
+            <div className="flex items-center justify-between gap-2 px-1">
+              <label
+                htmlFor="mobile-currency-select"
+                className="text-[12px] font-medium text-[#4B5563]"
+              >
+                Currency
+              </label>
+              <select
+                id="mobile-currency-select"
+                value={currency}
+                onChange={(e) => {
+                  if (isSupportedCurrency(e.target.value)) {
+                    setCurrency(e.target.value);
+                  }
+                }}
+                aria-label="Display currency"
+                className="h-9 px-2.5 rounded border border-[#E2E5EB] bg-white text-[12px] font-semibold text-[#111827] focus:outline-none focus:border-[#0044CC]"
+              >
+                {SUPPORTED_CURRENCIES.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <nav aria-label="Mobile menu" className="flex-1 overflow-y-auto px-3 py-3 space-y-1">

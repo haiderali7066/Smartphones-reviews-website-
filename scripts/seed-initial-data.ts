@@ -231,7 +231,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'Titanium Black',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1299.99, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 361400, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'SM-S26U-12-512',
@@ -239,7 +239,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '512 GB',
         color: 'Cobalt Violet',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1499.99, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 417000, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'SM-S26U-16-1TB',
@@ -247,7 +247,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '1 TB',
         color: 'Sky Blue',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1799.99, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 500400, lastUpdated: PRICE_STAMP }],
       },
     ],
     specs: {
@@ -344,7 +344,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'White',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 899.99, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 250200, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'SM-S26-12-512',
@@ -430,7 +430,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'Burgundy',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1299, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 361000, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'APL-18PM-12-512',
@@ -518,7 +518,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'Glacier',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1199, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 333300, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'APL-18P-12-512',
@@ -594,7 +594,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '512 GB',
         color: 'Black',
         availability: 'in_stock',
-        prices: [{ market: 'European Union', currency: 'EUR', amount: 1499, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 449700, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'XM-17U-16-1TB',
@@ -667,7 +667,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'Venture Green',
         availability: 'in_stock',
-        prices: [{ market: 'European Union', currency: 'EUR', amount: 999, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 299700, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'XM-17-12-512',
@@ -675,7 +675,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '512 GB',
         color: 'Ice Blue',
         availability: 'in_stock',
-        prices: [{ market: 'European Union', currency: 'EUR', amount: 1099, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 329700, lastUpdated: PRICE_STAMP }],
       },
     ],
     specs: {
@@ -744,7 +744,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '256 GB',
         color: 'Obsidian',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 1099, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 305500, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'GGL-P11P-16-512',
@@ -827,7 +827,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '128 GB',
         color: 'Obsidian',
         availability: 'in_stock',
-        prices: [{ market: 'United States', currency: 'USD', amount: 499, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 138700, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'GGL-P10A-8-256',
@@ -900,7 +900,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '512 GB',
         color: 'Titanium Silver',
         availability: 'in_stock',
-        prices: [{ market: 'European Union', currency: 'EUR', amount: 1299, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 389700, lastUpdated: PRICE_STAMP }],
       },
     ],
     specs: {
@@ -968,7 +968,7 @@ const PHONE_SEEDS: PhoneSeed[] = [
         storage: '512 GB',
         color: 'Cosmic Black',
         availability: 'in_stock',
-        prices: [{ market: 'Singapore', currency: 'SGD', amount: 2499, lastUpdated: PRICE_STAMP }],
+        prices: [{ market: 'Pakistan', currency: 'PKR', amount: 517300, lastUpdated: PRICE_STAMP }],
       },
       {
         sku: 'OPP-FN5-16-1TB',
@@ -1493,7 +1493,10 @@ async function seedSmartphones(
         updates.gallery = [{ url: resolvedThumbnailUrl, caption: seed.name }];
       }
     }
-    if (!existing.variants || existing.variants.length === 0) {
+    const hasNonPkrVariantPrices = (existing.variants || []).some((v) =>
+      (v.prices || []).some((p) => (p.currency || '').toUpperCase() !== 'PKR')
+    );
+    if (!existing.variants || existing.variants.length === 0 || hasNonPkrVariantPrices) {
       updates.variants = normalizeVariantsForInsert(seed.variants);
     }
 

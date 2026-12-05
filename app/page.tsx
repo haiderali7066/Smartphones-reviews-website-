@@ -1,6 +1,7 @@
 import { GitCompareArrows } from 'lucide-react';
 import Link from 'next/link';
 import { CompareButton } from '@/components/phones/CompareButton';
+import { PhoneStartingPrice } from '@/components/phones/PhoneStartingPrice';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
 import { SafeImage } from '@/components/ui/SafeImage';
 import {
@@ -10,7 +11,6 @@ import {
   getPublishedReviews,
   getSiteSettings,
 } from '@/lib/data-service';
-import { formatStartingPrice } from '@/lib/spec-rows';
 import type { NewsArticleDTO, SmartphoneDTO } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -21,11 +21,6 @@ function formatDeviceTitle(phone: SmartphoneDTO): string {
     return `${brand} ${phone.name}`;
   }
   return phone.name;
-}
-
-function formatCompactPrice(phone: SmartphoneDTO): string {
-  const formatted = formatStartingPrice(phone);
-  return formatted === 'Price unannounced' ? 'Price TBD' : formatted;
 }
 
 function formatHighlightLine(phone: SmartphoneDTO): string {
@@ -339,59 +334,54 @@ export default async function HomePage() {
         </div>
 
         {featuredPhones.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-5">
             {featuredPhones.map((phone) => (
               <article
                 key={phone._id}
-                className="bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-lg p-3.5 flex flex-col justify-between gap-3 transition-colors"
+                className="group bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-xl overflow-hidden flex flex-col transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Link
-                    href={`/phones/${phone.slug}`}
-                    className="w-20 h-20 bg-[#F7F8FA] border border-[#E2E5EB] rounded-md p-1.5 shrink-0 overflow-hidden block"
-                  >
-                    <SafeImage
-                      src={phone.thumbnailUrl}
-                      alt={formatDeviceTitle(phone)}
-                      fallbackLabel={phone.name}
-                      compact
-                      className="w-full h-full object-contain rounded-sm"
-                    />
-                  </Link>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[11px] leading-[14px] font-medium text-[#0044CC] uppercase tracking-[0.3px] truncate">
-                        {phone.brandName || 'Smartphone'}
-                      </span>
-                      <span className="text-[13px] leading-[18px] font-semibold text-[#111827] tabular-nums shrink-0">
-                        {formatCompactPrice(phone)}
-                      </span>
-                    </div>
+                <Link
+                  href={`/phones/${phone.slug}`}
+                  className="block bg-[#F7F8FA] border-b border-[#E2E5EB] aspect-[4/5] p-4 sm:p-6 flex items-center justify-center overflow-hidden"
+                >
+                  <SafeImage
+                    src={phone.thumbnailUrl}
+                    alt={formatDeviceTitle(phone)}
+                    fallbackLabel={phone.name}
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </Link>
+
+                <div className="p-3 sm:p-4 flex flex-col gap-2">
+                  <div className="min-w-0">
+                    <span className="block text-[11px] leading-[14px] font-semibold text-[#0044CC] uppercase tracking-[0.3px] truncate">
+                      {phone.brandName || 'Smartphone'}
+                    </span>
                     <Link href={`/phones/${phone.slug}`}>
-                      <h3 className="text-[15px] leading-[20px] font-semibold text-[#111827] hover:text-[#0044CC] truncate mt-0.5 transition-colors">
+                      <h3 className="text-[14px] sm:text-[15px] leading-[20px] font-semibold text-[#111827] group-hover:text-[#0044CC] truncate mt-0.5 transition-colors">
                         {phone.name}
                       </h3>
                     </Link>
-                    <p className="text-[12px] leading-[18px] text-[#4B5563] truncate mt-0.5">
-                      {formatHighlightLine(phone)}
+                    <p className="tabular-spec text-[13px] sm:text-[14px] leading-[18px] font-semibold text-[#111827] mt-1">
+                      <PhoneStartingPrice phone={phone} unannouncedLabel="Price TBD" />
                     </p>
                   </div>
-                </div>
 
-                <div className="pt-2 border-t border-[#E2E5EB] flex items-center justify-between gap-2">
-                  <CompareButton
-                    slug={phone.slug}
-                    name={phone.name}
-                    brandName={phone.brandName}
-                    thumbnailUrl={phone.thumbnailUrl}
-                    variant="inline"
-                  />
-                  <Link
-                    href={`/phones/${phone.slug}`}
-                    className="text-[12px] leading-[16px] font-medium text-[#0044CC] hover:underline whitespace-nowrap shrink-0"
-                  >
-                    View Specs
-                  </Link>
+                  <div className="pt-2 border-t border-[#E2E5EB] flex items-center justify-between gap-2">
+                    <CompareButton
+                      slug={phone.slug}
+                      name={phone.name}
+                      brandName={phone.brandName}
+                      thumbnailUrl={phone.thumbnailUrl}
+                      variant="inline"
+                    />
+                    <Link
+                      href={`/phones/${phone.slug}`}
+                      className="text-[12px] leading-[16px] font-medium text-[#0044CC] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Specs
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
@@ -446,7 +436,8 @@ export default async function HomePage() {
                           {formatDeviceTitle(phone)}
                         </h3>
                         <p className="text-[12px] leading-[18px] text-[#4B5563] truncate tabular-nums">
-                          {formatHighlightLine(phone)} · {formatCompactPrice(phone)}
+                          {formatHighlightLine(phone)} ·{' '}
+                          <PhoneStartingPrice phone={phone} unannouncedLabel="Price TBD" />
                         </p>
                       </div>
                     </Link>
@@ -475,7 +466,6 @@ export default async function HomePage() {
                   {popularPhones.map((phone, idx) => {
                     const rank = String(idx + 1).padStart(2, '0');
                     const viewsLabel = formatViewCount(phone.viewCount);
-                    const rightMetric = viewsLabel || formatCompactPrice(phone);
                     return (
                       <Link
                         key={phone._id}
@@ -495,7 +485,9 @@ export default async function HomePage() {
                           </span>
                         </div>
                         <span className="tabular-spec text-[12px] leading-[16px] font-medium text-[#4B5563] shrink-0">
-                          {rightMetric}
+                          {viewsLabel || (
+                            <PhoneStartingPrice phone={phone} unannouncedLabel="Price TBD" />
+                          )}
                         </span>
                       </Link>
                     );

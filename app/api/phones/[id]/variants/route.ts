@@ -40,8 +40,8 @@ export async function POST(
       color: variant.color || '',
       availability: variant.availability,
       prices: variant.prices.map((p) => ({
-        market: p.market,
-        currency: p.currency,
+        market: p.market || 'Pakistan',
+        currency: 'PKR',
         amount: p.amount,
         url: p.url || '',
         lastUpdated: new Date(p.lastUpdated),
@@ -107,8 +107,8 @@ export async function PATCH(
     phone.variants[idx].color = sanitized.color || '';
     phone.variants[idx].availability = sanitized.availability;
     phone.variants[idx].prices = sanitized.prices.map((p) => ({
-      market: p.market,
-      currency: p.currency,
+      market: p.market || 'Pakistan',
+      currency: 'PKR',
       amount: p.amount,
       url: p.url || '',
       lastUpdated: new Date(p.lastUpdated),

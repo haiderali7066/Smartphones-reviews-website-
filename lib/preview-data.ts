@@ -118,9 +118,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Natural Titanium',
         availability: 'in_stock',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 1199, lastUpdated: '2026-11-28T00:00:00.000Z' },
-          { market: 'European Union', currency: 'EUR', amount: 1299, lastUpdated: '2026-11-28T00:00:00.000Z' },
-          { market: 'United Kingdom', currency: 'GBP', amount: 1099, lastUpdated: '2026-11-28T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 333000, lastUpdated: '2026-11-28T00:00:00.000Z' },
         ],
       },
       {
@@ -131,8 +129,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Natural Titanium',
         availability: 'in_stock',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 1349, lastUpdated: '2026-11-28T00:00:00.000Z' },
-          { market: 'European Union', currency: 'EUR', amount: 1449, lastUpdated: '2026-11-28T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 375000, lastUpdated: '2026-11-28T00:00:00.000Z' },
         ],
       },
       {
@@ -143,8 +140,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Obsidian Titanium',
         availability: 'preorder',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 1549, lastUpdated: '2026-11-28T00:00:00.000Z' },
-          { market: 'European Union', currency: 'EUR', amount: 1649, lastUpdated: '2026-11-28T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 430000, lastUpdated: '2026-11-28T00:00:00.000Z' },
         ],
       },
     ],
@@ -257,8 +253,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Porcelain White',
         availability: 'in_stock',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 899, lastUpdated: '2026-11-20T00:00:00.000Z' },
-          { market: 'European Union', currency: 'EUR', amount: 949, lastUpdated: '2026-11-20T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 249999, lastUpdated: '2026-11-20T00:00:00.000Z' },
         ],
       },
       {
@@ -269,8 +264,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Porcelain White',
         availability: 'in_stock',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 999, lastUpdated: '2026-11-20T00:00:00.000Z' },
-          { market: 'European Union', currency: 'EUR', amount: 1049, lastUpdated: '2026-11-20T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 277999, lastUpdated: '2026-11-20T00:00:00.000Z' },
         ],
       },
     ],
@@ -378,8 +372,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Forest Emerald',
         availability: 'in_stock',
         prices: [
-          { market: 'European Union', currency: 'EUR', amount: 699, lastUpdated: '2026-11-15T00:00:00.000Z' },
-          { market: 'United States', currency: 'USD', amount: 679, lastUpdated: '2026-11-15T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 188999, lastUpdated: '2026-11-15T00:00:00.000Z' },
         ],
       },
       {
@@ -390,8 +383,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Forest Emerald',
         availability: 'out_of_stock',
         prices: [
-          { market: 'European Union', currency: 'EUR', amount: 799, lastUpdated: '2026-11-15T00:00:00.000Z' },
-          { market: 'United States', currency: 'USD', amount: 779, lastUpdated: '2026-11-15T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 216999, lastUpdated: '2026-11-15T00:00:00.000Z' },
         ],
       },
     ],
@@ -482,8 +474,7 @@ export const PREVIEW_PHONES: SmartphoneDTO[] = [
         color: 'Matte Obsidian',
         availability: 'in_stock',
         prices: [
-          { market: 'United States', currency: 'USD', amount: 1099, lastUpdated: '2026-11-25T00:00:00.000Z' },
-          { market: 'South Korea', currency: 'KRW', amount: 1490000, lastUpdated: '2026-11-25T00:00:00.000Z' },
+          { market: 'Pakistan', currency: 'PKR', amount: 305500, lastUpdated: '2026-11-25T00:00:00.000Z' },
         ],
       },
     ],

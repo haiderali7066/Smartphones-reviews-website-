@@ -3,6 +3,7 @@
 import { Edit3, Layers, Plus, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { convertCurrencyAmount } from '@/lib/currency';
 import type {
   BrandDTO,
   SmartphoneDTO,
@@ -102,9 +103,9 @@ function createEmptyVariant(): SmartphoneVariant {
     availability: 'in_stock',
     prices: [
       {
-        market: 'United States',
-        currency: 'USD',
-        amount: 999,
+        market: 'Pakistan',
+        currency: 'PKR',
+        amount: 249999,
         lastUpdated: new Date().toISOString().slice(0, 10),
       },
     ],
@@ -354,12 +355,27 @@ export function AdminPhonesManager() {
       storage: v.storage,
       color: v.color || '',
       availability: v.availability,
-      prices: (v.prices || []).map((p) => ({
-        ...p,
-        lastUpdated: p.lastUpdated
-          ? new Date(p.lastUpdated).toISOString().slice(0, 10)
-          : new Date().toISOString().slice(0, 10),
-      })),
+      prices: (v.prices || []).map((p) => {
+        const upper = (p.currency || 'PKR').toUpperCase();
+        const isForeign = upper !== 'PKR';
+        const pkrAmount = isForeign
+          ? Math.round(convertCurrencyAmount(p.amount, upper, 'PKR'))
+          : p.amount;
+        const normalizedMarket =
+          isForeign &&
+          ['United States', 'European Union', 'Singapore', 'United Kingdom'].includes(p.market)
+            ? 'Pakistan'
+            : p.market || 'Pakistan';
+        return {
+          ...p,
+          market: normalizedMarket,
+          currency: 'PKR',
+          amount: pkrAmount,
+          lastUpdated: p.lastUpdated
+            ? new Date(p.lastUpdated).toISOString().slice(0, 10)
+            : new Date().toISOString().slice(0, 10),
+        };
+      }),
     });
   };
 
@@ -369,9 +385,9 @@ export function AdminPhonesManager() {
       prices: [
         ...prev.prices,
         {
-          market: 'European Union',
-          currency: 'EUR',
-          amount: 1099,
+          market: 'Pakistan (Official)',
+          currency: 'PKR',
+          amount: 249999,
           lastUpdated: new Date().toISOString().slice(0, 10),
         },
       ],
@@ -384,7 +400,9 @@ export function AdminPhonesManager() {
   ) => {
     setVariantDraft((prev) => ({
       ...prev,
-      prices: prev.prices.map((p, i) => (i === idx ? { ...p, ...patch } : p)),
+      prices: prev.prices.map((p, i) =>
+        i === idx ? { ...p, ...patch, currency: 'PKR' } : p
+      ),
     }));
   };
 
@@ -401,6 +419,13 @@ export function AdminPhonesManager() {
     setSavingVariant(true);
     setError(null);
 
+    const pkrPrices = (variantDraft.prices || []).map((pr) => ({
+      ...pr,
+      market: pr.market.trim() || 'Pakistan',
+      currency: 'PKR',
+      amount: Math.max(0, Math.round(Number(pr.amount) || 0)),
+    }));
+
     try {
       const method = editingVariantId ? 'PATCH' : 'POST';
       const res = await fetch(`/api/phones/${variantTargetPhone._id}/variants`, {
@@ -408,6 +433,7 @@ export function AdminPhonesManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...variantDraft,
+          prices: pkrPrices,
           ...(editingVariantId ? { variantId: editingVariantId } : {}),
         }),
       });
@@ -1002,10 +1028,21 @@ export function AdminPhonesManager() {
                             {v.sku ? ` (${v.sku})` : ''}
                           </p>
                           <p className="text-[#52525B] mt-0.5 tabular-spec">
-                            {v.availability} ·{' '}
                             {(v.prices || [])
-                              .map((pr) => `${pr.market}: ${pr.currency} ${pr.amount}`)
-                              .join(' | ')}
+                              .map((pr) => {
+                                const pkr =
+                                  (pr.currency || 'PKR').toUpperCase() === 'PKR'
+                                    ? pr.amount
+                                    : Math.round(
+                                        convertCurrencyAmount(
+                                          pr.amount,
+                                          pr.currency,
+                                          'PKR'
+                                        )
+                                      );
+                                return `${pr.market}: PKR ${Number(pkr).toLocaleString('en-US')}`;
+                              })
+                              .join(' | ') || 'No price added yet'}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
@@ -1130,18 +1167,23 @@ export function AdminPhonesManager() {
                   </div>
                 </div>
 
-                {/* Regional Market Prices */}
+                {/* PKR Only Prices */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#3F3F46]">
-                      Market Prices
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-medium text-[#3F3F46] block">
+                        Pricing (PKR Only)
+                      </span>
+                      <span className="text-[11px] text-[#6B7280]">
+                        Enter prices in Pakistani Rupees (PKR). Visitors can switch display currencies in the site header.
+                      </span>
+                    </div>
                     <button
                       type="button"
                       onClick={addMarketPriceRow}
                       className="text-xs font-medium text-[#1D4ED8] hover:underline"
                     >
-                      + Add Market Price
+                      + Add PKR Price
                     </button>
                   </div>
 
@@ -1152,23 +1194,22 @@ export function AdminPhonesManager() {
                     >
                       <input
                         type="text"
-                        placeholder="Market (e.g. United States)"
+                        placeholder="Market (e.g. Pakistan)"
                         value={pr.market}
                         onChange={(e) => updatePriceRow(idx, { market: e.target.value })}
                         className="col-span-4 px-2 py-1 text-xs border border-[#E4E4E7] rounded"
                       />
-                      <input
-                        type="text"
-                        placeholder="USD"
-                        value={pr.currency}
-                        onChange={(e) =>
-                          updatePriceRow(idx, { currency: e.target.value.toUpperCase() })
-                        }
-                        className="col-span-2 px-2 py-1 text-xs border border-[#E4E4E7] rounded uppercase"
-                      />
+                      <span
+                        title="Admin pricing is fixed to PKR"
+                        className="col-span-2 px-2 py-1 text-xs font-semibold text-center bg-[#EEF4FF] text-[#0044CC] border border-[#0044CC]/20 rounded select-none"
+                      >
+                        PKR
+                      </span>
                       <input
                         type="number"
-                        step="0.01"
+                        step="1"
+                        min="0"
+                        placeholder="Amount in PKR"
                         value={pr.amount}
                         onChange={(e) =>
                           updatePriceRow(idx, { amount: Number(e.target.value) })

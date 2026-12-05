@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY, formatStartingPriceInCurrency, type SupportedCurrency } from './currency';
 import type { SmartphoneDTO } from './types';
 
 export interface SpecRowDefinition {
@@ -12,19 +13,11 @@ function cleanVal(val: string | number | undefined | null): string | null {
   return s.length > 0 ? s : null;
 }
 
-export function formatStartingPrice(phone: SmartphoneDTO): string {
-  const prices = phone.variants.flatMap((v) => v.prices || []);
-  if (prices.length === 0) return 'Price unannounced';
-  const usd = prices.find((p) => p.currency === 'USD') || prices[0];
-  try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: usd.currency,
-      maximumFractionDigits: 0,
-    }).format(usd.amount);
-  } catch {
-    return `${usd.currency} ${usd.amount}`;
-  }
+export function formatStartingPrice(
+  phone: SmartphoneDTO,
+  currency: SupportedCurrency = DEFAULT_CURRENCY
+): string {
+  return formatStartingPriceInCurrency(phone, currency);
 }
 
 export const SPEC_ROW_DEFINITIONS: SpecRowDefinition[] = [

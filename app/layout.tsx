@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins, Source_Code_Pro } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { CurrencyProvider } from '@/components/currency/CurrencyContext';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { CompareProvider } from '@/components/phones/CompareContext';
 import { getPublishedBrands, getTrendingHeadline } from '@/lib/data-service';
@@ -61,11 +62,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${poppins.variable} ${sourceCodePro.variable}`}
     >
       <body className="bg-[#F7F8FA] text-[#111827] antialiased">
-        <CompareProvider>
-          <SiteChrome trending={trending} brands={navBrands}>
-            {children}
-          </SiteChrome>
-        </CompareProvider>
+        <CurrencyProvider>
+          <CompareProvider>
+            <SiteChrome trending={trending} brands={navBrands}>
+              {children}
+            </SiteChrome>
+          </CompareProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

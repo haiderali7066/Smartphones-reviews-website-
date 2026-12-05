@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CommentsSection } from '@/components/editorial/CommentsSection';
 import { CompareButton } from '@/components/phones/CompareButton';
+import { PhoneStartingPrice } from '@/components/phones/PhoneStartingPrice';
 import { VariantPriceExplorer } from '@/components/phones/VariantPriceExplorer';
 import { PreviewNoticeBanner } from '@/components/ui/PreviewNoticeBanner';
 import { SafeImage } from '@/components/ui/SafeImage';
@@ -194,7 +195,11 @@ export default async function PhoneDetailPage({
                       >
                         <dt className="text-xs font-medium text-[#52525B]">{row.label}</dt>
                         <dd className="sm:col-span-2 text-sm text-[#09090B] tabular-spec">
-                          {row.value}
+                          {row.label === 'Starting Price' ? (
+                            <PhoneStartingPrice phone={phone} />
+                          ) : (
+                            row.value
+                          )}
                         </dd>
                       </div>
                     ))}

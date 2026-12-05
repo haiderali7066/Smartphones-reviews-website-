@@ -1,21 +1,12 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useCurrency } from '@/components/currency/CurrencyContext';
+import { convertAndFormatPrice } from '@/lib/currency';
 import type { SmartphoneDTO, SmartphoneVariant } from '@/lib/types';
 
-function formatPrice(currency: string, amount: number): string {
-  try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency,
-      maximumFractionDigits: currency === 'KRW' || currency === 'JPY' ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return `${currency} ${amount.toLocaleString()}`;
-  }
-}
-
 export function VariantPriceExplorer({ phone }: { phone: SmartphoneDTO }) {
+  const { currency } = useCurrency();
   const variants = phone.variants || [];
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedColor, setSelectedColor] = useState<string>(
@@ -164,12 +155,10 @@ export function VariantPriceExplorer({ phone }: { phone: SmartphoneDTO }) {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs text-[#52525B]">{price.market}</span>
-                    <span className="text-[11px] font-mono text-[#71717A]">
-                      {price.currency}
-                    </span>
+                    <span className="text-[11px] font-mono text-[#71717A]">{currency}</span>
                   </div>
                   <p className="tabular-spec text-base font-semibold text-[#09090B] mt-1">
-                    {formatPrice(price.currency, price.amount)}
+                    {convertAndFormatPrice(price, currency)}
                   </p>
                 </button>
               );

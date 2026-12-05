@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { SafeImage } from '@/components/ui/SafeImage';
-import { formatStartingPrice } from '@/lib/spec-rows';
 import type { SmartphoneDTO } from '@/lib/types';
 import { CompareButton } from './CompareButton';
+import { PhoneStartingPrice } from './PhoneStartingPrice';
 
 export function PhoneCard({ phone }: { phone: SmartphoneDTO }) {
-  const startingPrice = formatStartingPrice(phone);
 
   return (
     <article className="group bg-white border border-[#E2E5EB] hover:border-[#0044CC] rounded-xl overflow-hidden flex flex-col transition-colors">
@@ -69,7 +68,7 @@ export function PhoneCard({ phone }: { phone: SmartphoneDTO }) {
           <div className="min-w-0">
             <span className="block text-[11px] text-[#6B7280]">From</span>
             <span className="tabular-spec text-sm font-semibold text-[#111827]">
-              {startingPrice}
+              <PhoneStartingPrice phone={phone} />
             </span>
           </div>
 
